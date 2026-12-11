@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operasi Bilangan Cacah – TKA SD</title>
+<meta name="claude:search" content="Materi interaktif operasi hitung bilangan cacah untuk persiapan TKA Matematika SD kelas 6: penjumlahan, pengurangan, perkalian, pembagian, sifat operasi, operasi campuran, pembulatan dan soal cerita. Ada mesin hitung langkah demi langkah dan 100 latihan soal format TKA (PG, isian, PG kompleks) dengan pembahasan yang bisa dibuka-tutup. Tampilannya seperti buku tulis kotak-kotak dengan tinta biru dan stabilo kuning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly tutor, clear and encouraging, built for a 60-minute session
+   IDEA: a squared-paper exercise book (buku kotak) worked in blue ink
+   PICTURE: a working "langkah demi langkah" machine that solves an expression step by step
+   COLOUR and TYPE: blue ink on grid paper, yellow highlighter, red-pencil corrections, green ticks; Baloo 2 + Nunito, mono for column sums
+   LAYOUT: hero machine, section links, materi cards, then 100 practice items with filters */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#0f1626);--grid:light-dark(#dfe7f6,#1b2740);--ink:light-dark(#14213d,#e6ecfa);--soft:light-dark(#53607a,#a9b5cf);--blue:light-dark(#1f4fd1,#7ea2ff);--blueb:light-dark(#e6edff,#1a2a52);--hl:light-dark(#ffe866,#6b5a00);--red:light-dark(#d1342f,#ff7f78);--redb:light-dark(#ffe9e7,#3d1a1a);--grn:light-dark(#178a4a,#5fd391);--grnb:light-dark(#e3f6ea,#123323);--card:light-dark(#ffffff,#16213a);--line:light-dark(#d5dcea,#2a3756)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+button,input,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.mono,pre.col{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+.brand{font-weight:800;opacity:.85;font-size:14px;margin-bottom:10px}
+.hero h1{font-size:clamp(36px,5.5vw,52px);color:#fff}
+.lead{font-size:17px;max-width:46ch;opacity:.95}
+.stairs{display:grid;gap:8px;margin-top:18px;max-width:420px}
+.stairs div{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px}
+.stairs div:nth-child(2){margin-left:24px}.stairs div:nth-child(3){margin-left:48px}
+.stairs b{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:26px;min-width:48px;text-align:center;background:#fff;color:#1f4fd1;border-radius:9px;line-height:1.3}
+.machine{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(16px,2.5vw,26px);box-shadow:0 18px 40px rgba(5,20,70,.35)}
+.machine label{font-weight:800;font-size:15px}
+.mrow{display:flex;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.mrow input{flex:1 1 220px;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-family:"JetBrains Mono",monospace;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.out{margin-top:14px;min-height:190px}
+.out ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.out li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px dashed var(--line);animation:pop .35s ease both}
+.out li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--hl);color:#3a3000;font-weight:800;display:grid;place-items:center}
+.out .ex{font-family:"JetBrains Mono",monospace;font-size:clamp(16px,2.4vw,20px);font-weight:700;overflow-wrap:anywhere}
+.out .why{font-size:14px;color:var(--soft)}
+.out .hit{background:var(--hl);color:#3a3000;border-radius:4px;padding:0 3px}
+.final{margin-top:10px;font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:clamp(26px,4vw,34px);color:var(--blue)}
+.warn{color:var(--red);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.stairs{display:none}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="brand">Math Tutoring by Deni · Persiapan TKA Matematika SD Kelas 6</div>
+   <h1>Operasi hitung bilangan cacah</h1>
+   <p class="lead">Penjumlahan, pengurangan, perkalian, pembagian, operasi campuran, dan soal cerita, lengkap dengan <b>100 latihan soal</b> format TKA.</p>
+   <div class="stairs" aria-label="Urutan operasi hitung">
+    <div><b>( )</b><span>Kerjakan yang di dalam kurung dulu</span></div>
+    <div><b>× :</b><span>Lalu kali dan bagi, dari kiri ke kanan</span></div>
+    <div><b>+ −</b><span>Terakhir tambah dan kurang, dari kiri ke kanan</span></div>
+   </div>
+  </div>
+  <div class="machine" aria-live="polite">
+   <label for="ex">Mesin langkah demi langkah: ketik soalmu</label>
+   <div class="mrow"><input id="ex" value="500 − 25 × 12 + 80" autocomplete="off" spellcheck="false"><button class="btn" id="go">Hitung</button></div>
+   <div class="chips" id="pre"></div>
+   <div class="out" id="out"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.toc .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;max-width:1240px;margin:0 auto}
+.toc a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.toc a:hover{background:var(--blueb)}
+@media(max-width:900px){.toc{position:static}}
+html{scroll-padding-top:72px}
+</style>
+<nav class="toc"><div class="scroll">
+ <a href="#tambah-kurang">Tambah & kurang</a><a href="#kali">Perkalian</a><a href="#bagi">Pembagian</a><a href="#sifat">Sifat operasi</a><a href="#campuran">Operasi campuran</a><a href="#bulat">Pembulatan</a><a href="#cerita">Soal cerita</a><a href="#format">Format TKA</a><a href="#latihan">100 latihan</a>
+</div></nav>
+
+<style>
+.mat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.card.wide{grid-column:1/-1}
+.card p{margin:.35em 0 .7em}
+.card h3 small{display:block;font-family:Nunito;font-size:14px;color:var(--soft);font-weight:600;margin-top:4px}
+pre.col{background:var(--blueb);border-radius:10px;padding:10px 16px;font-size:17px;line-height:1.5;display:inline-block;margin:4px 0 8px;overflow-x:auto;max-width:100%}
+.carry{color:var(--red);font-size:13px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.try{margin-top:10px;background:var(--bg);border:1.5px dashed var(--blue);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try input{width:130px;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card);color:var(--ink)}
+.try .fb{font-weight:800}
+.ok{color:var(--grn)}.no{color:var(--red)}
+.trap{background:var(--redb);border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:760px){.mat,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+ <h2>Materi: konsep dan cara cepat</h2>
+ <p style="max-width:68ch;color:var(--soft)">Setiap kartu memuat konsep, contoh, dan satu soal “coba sendiri”. Jawaban ditulis tanpa titik pun boleh (contoh: 69197).</p>
+ <div class="mat">
+
+ <article class="card" id="tambah-kurang">
+  <h3>Penjumlahan &amp; pengurangan<small>Susun lurus menurut nilai tempat</small></h3>
+  <div class="split">
+   <div><pre class="col"><span class="carry">   1  1</span>
+  45.678
++ 23.519
+────────
+  69.197</pre><p>Hitung dari <b>satuan</b>. Kalau jumlahnya ≥ 10, <mark>simpan 1</mark> ke kolom kirinya.</p></div>
+   <div><pre class="col">  80.000
+− 34.567
+────────
+  45.433</pre><p>Jika angka atas lebih kecil, <mark>pinjam 1</mark> dari kolom kiri. Angka 0 berturut-turut “meminjam berantai”.</p></div>
+  </div>
+  <p class="trap">Cara cepat: 7.008 − 3.999 = 7.008 − 4.000 + 1 = <b>3.009</b>.</p>
+  <div class="try" data-a="41976"><span>Coba: 98.765 − 56.789 =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card" id="kali">
+  <h3>Perkalian<small>Pecah menurut nilai tempat (sifat distributif)</small></h3>
+  <p><b>234 × 56</b> = 234 × 50 + 234 × 6 = 11.700 + 1.404 = <b>13.104</b></p>
+  <table><tr><th>Trik</th><th>Contoh</th></tr>
+   <tr><td>× 9, 99, 999</td><td>36 × 99 = 3.600 − 36 = 3.564</td></tr>
+   <tr><td>× 101</td><td>48 × 101 = 4.800 + 48 = 4.848</td></tr>
+   <tr><td>Pasangan 25×4, 125×8</td><td>25 × 36 × 4 = 100 × 36 = 3.600</td></tr>
+   <tr><td>× 25</td><td>64 × 25 = 6.400 : 4 = 1.600</td></tr>
+  </table>
+  <p class="trap">Angka 0 di tengah: 507 × 408 → 408 = 400 + 8, <b>bukan</b> 40 + 8.</p>
+  <div class="try" data-a="6993"><span>Coba: 999 × 7 =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card" id="bagi">
+  <h3>Pembagian<small>Bagi bersusun (porogapit) dan sisa</small></h3>
+  <p><b>7.488 : 24</b></p>
+  <ol style="margin:0 0 8px;padding-left:20px">
+   <li>74 : 24 = <b>3</b>, sisa 2</li><li>Turunkan 8 → 28 : 24 = <b>1</b>, sisa 4</li><li>Turunkan 8 → 48 : 24 = <b>2</b>, sisa 0</li>
+  </ol>
+  <p>Hasil <b>312</b>. Cek: 312 × 24 = 7.488 ✓. Saat bagian belum bisa dibagi, tulis <mark>0</mark> di hasil (6.552 : 13 = 504).</p>
+  <p class="trap">Sisa pada soal cerita: “paling sedikit … diperlukan” → bulatkan <b>ke atas</b>; “paling banyak … dapat dibeli” → bulatkan <b>ke bawah</b>.</p>
+  <div class="try" data-a="6"><span>Coba: sisa dari 1.000 : 7 =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card" id="sifat">
+  <h3>Sifat operasi<small>Dipakai untuk menghitung cepat</small></h3>
+  <table class="stack"><thead><tr><th>Sifat</th><th>Bentuk</th><th>Berlaku untuk</th></tr></thead><tbody>
+   <tr><td>Komutatif (tukar)</td><td>a + b = b + a<br>a × b = b × a</td><td>+ dan ×, tidak untuk − dan :</td></tr>
+   <tr><td>Asosiatif (kelompok)</td><td>(a + b) + c = a + (b + c)<br>(a × b) × c = a × (b × c)</td><td>+ dan ×</td></tr>
+   <tr><td>Distributif (sebar)</td><td>a × (b + c) = a × b + a × c<br>a × (b − c) = a × b − a × c</td><td>× terhadap + dan −</td></tr>
+  </tbody></table>
+  <div class="try" data-a="4700"><span>Coba: 47 × 98 + 47 × 2 =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card wide" id="campuran">
+  <h3>Operasi hitung campuran<small>Aturan yang paling sering dijebak di TKA</small></h3>
+  <div class="split">
+   <div>
+    <p>1. Kerjakan <b>( )</b> lebih dulu, mulai dari kurung paling dalam.<br>2. <b>×</b> dan <b>:</b> sama kuat, dikerjakan <mark>dari kiri ke kanan</mark>.<br>3. <b>+</b> dan <b>−</b> sama kuat, dikerjakan <mark>dari kiri ke kanan</mark>.</p>
+    <p>Gunakan mesin di bagian atas untuk melihat langkah-langkahnya.</p>
+   </div>
+   <div>
+    <table><tr><th>Soal</th><th>Salah</th><th>Benar</th></tr>
+     <tr><td class="mono">48 + 12 × 5</td><td class="no">60 × 5 = 300</td><td class="ok">48 + 60 = 108</td></tr>
+     <tr><td class="mono">36 : 4 × 3</td><td class="no">36 : 12 = 3</td><td class="ok">9 × 3 = 27</td></tr>
+     <tr><td class="mono">250 − 45 + 15</td><td class="no">250 − 60 = 190</td><td class="ok">205 + 15 = 220</td></tr>
+    </table>
+   </div>
+  </div>
+  <div class="try" data-a="245"><span>Coba: 75 + 25 × 8 − 150 : 5 =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card" id="bulat">
+  <h3>Pembulatan &amp; taksiran<small>Lihat satu angka di kanan tempat tujuan</small></h3>
+  <p>Angka itu <b>≥ 5</b> → bulatkan ke atas; <b>&lt; 5</b> → bulatkan ke bawah.</p>
+  <table><tr><th>68.472 ke…</th><th>Lihat</th><th>Hasil</th></tr>
+   <tr><td>puluhan</td><td>2</td><td>68.470</td></tr><tr><td>ratusan</td><td>7</td><td>68.500</td></tr><tr><td>ribuan</td><td>4</td><td>68.000</td></tr><tr><td>puluhan ribu</td><td>8</td><td>70.000</td></tr></table>
+  <p><b>Taksiran:</b> bulatkan dulu, baru hitung. 398 × 21 ≈ 400 × 20 = 8.000.</p>
+  <div class="try" data-a="13000"><span>Coba: 12.950 ke ratusan terdekat =</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card" id="cerita">
+  <h3>Soal cerita<small>Baca → tulis kalimat matematika → hitung → cek</small></h3>
+  <table><tr><th>Kata kunci</th><th>Operasi</th></tr>
+   <tr><td>datang, ditambah, jumlah, seluruhnya</td><td>+</td></tr>
+   <tr><td>terjual, hilang, sisa, selisih, kembalian</td><td>−</td></tr>
+   <tr><td>setiap … ada, sebanyak … kali, per</td><td>×</td></tr>
+   <tr><td>dibagi rata, setiap mendapat, dikemas per</td><td>:</td></tr></table>
+  <p>Contoh: 5 kotak telur isi 30, pecah 12, sisanya dibagi ke 6 tetangga → <span class="mono">(5 × 30 − 12) : 6 = 23</span>.</p>
+  <div class="try" data-a="210000"><span>Coba: menabung Rp7.500/hari selama 4 minggu = Rp</span><input inputmode="numeric" aria-label="Jawaban"><button class="btn ghost">Cek</button><span class="fb"></span></div>
+ </article>
+
+ <article class="card wide" id="format">
+  <h3>Bentuk soal di TKA<small>Latihan di bawah memakai ketiganya, ditambah isian singkat</small></h3>
+  <div class="split">
+   <p><b>Pilihan ganda (PG):</b> pilih satu jawaban benar.<br><b>PG kompleks MCMA:</b> pilih <mark>semua</mark> jawaban benar; bisa lebih dari satu.</p>
+   <p><b>PG kompleks kategori:</b> tentukan Benar/Salah untuk setiap pernyataan.<br><b>Isian:</b> ketik angkanya (dipakai di sini untuk latihan berhitung tanpa pilihan).</p>
+  </div>
+ </article>
+ </div>
+</div></section>
+
+<style>
+.lat{background:var(--blueb);border-top:3px solid var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:10px 0 14px}
+.score{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:24px}
+.meter{height:10px;background:var(--card);border-radius:99px;overflow:hidden;flex:1 1 200px;max-width:380px;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--grn);width:0;transition:width .3s}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.filters .chip{flex:none;font-family:Nunito;font-weight:700}
+.qs{display:grid;gap:14px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px clamp(14px,2.2vw,22px);border-left:6px solid var(--line)}
+.q.right{border-left-color:var(--grn)}.q.wrong{border-left-color:var(--red)}
+.qh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--soft);font-weight:700}
+.num{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:20px;color:var(--blue);min-width:34px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.tt{background:var(--hl);color:#3a3000;border-radius:99px;padding:1px 8px}
+.qt{margin:6px 0 10px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.opt.good{border-color:var(--grn);background:var(--grnb)}.opt.bad{border-color:var(--red);background:var(--redb)}
+.kt td{vertical-align:middle}.kt td:not(:first-child){width:84px;text-align:center}
+.kt label{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;cursor:pointer}
+.kt tr.good td:first-child{color:var(--grn)}.kt tr.bad td:first-child{color:var(--red)}
+.isr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.isr input{width:200px;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);color:var(--ink)}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.act .fb{font-weight:800}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:800;color:var(--blue);min-height:36px;display:flex;align-items:center}
+.sol{padding:4px 2px 2px}
+.sol .eq{font-family:"JetBrains Mono",monospace;font-weight:700}
+.sol ol.st{margin:4px 0 8px;padding-left:22px}.sol li{margin:3px 0}
+.sol .why{display:block;font-size:14px;color:var(--soft)}
+.sol .tip{background:var(--hl);color:#3a3000;border-radius:8px;padding:6px 10px;font-size:15px}
+.sol pre.col{font-size:16px}
+.ans{font-weight:800;color:var(--grn)}
+.foot{font-size:14px;color:var(--soft);padding:24px max(5vw,16px);text-align:center}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lat" id="latihan"><div class="wrap">
+ <h2>100 latihan soal</h2>
+ <p style="max-width:70ch">Pilih jawaban, tekan <b>Periksa</b>, lalu buka <b>Pembahasan</b> untuk melihat langkahnya. Soal disusun dari dasar ke soal cerita dan PG kompleks.</p>
+ <div class="bar">
+  <div class="score" id="score">Benar 0 dari 0 dijawab</div>
+  <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="openall">Buka semua pembahasan</button><button class="btn ghost" id="reset">Ulangi dari awal</button></div>
+ </div>
+ <div class="filters" id="flt" role="toolbar" aria-label="Saring bagian"></div>
+ <div class="qs" id="qs"></div>
+</div></section>
+<p class="foot">Math Tutoring by Deni · Materi TKA Matematika SD Kelas 6 · Operasi bilangan cacah</p>
+
+<script>
+{
+const DATA = {"secs": ["Penjumlahan & pengurangan", "Perkalian", "Pembagian", "Sifat operasi", "Operasi campuran", "Operasi dengan kurung", "Pembulatan & taksiran", "Soal cerita", "PG kompleks (MCMA)", "PG kompleks (kategori)"], "qs": [{"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>45.678 + 23.519<\/b> adalah …", "o": ["69.197", "70.197", "69.207", "69.187"], "a": 0, "s": "<pre class='col'>  45.678\n+ 23.519\n────────\n  69.197<\/pre><p class='tip'>Jumlahkan dari satuan. Jika hasil ≥ 10, simpan 1 ke tempat berikutnya.<\/p>", "l": 1, "id": 1}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>80.000 − 34.567<\/b> adalah …", "o": ["45.433", "45.443", "54.567", "45.633"], "a": 0, "s": "<pre class='col'>  80.000\n− 34.567\n────────\n  45.433<\/pre><p class='tip'>Susun lurus menurut nilai tempat. Jika angka atas lebih kecil, pinjam 1 dari tempat di kirinya.<\/p>", "l": 1, "id": 2}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>125.340 + 78.965<\/b> adalah …", "o": ["205.305", "204.315", "204.295", "204.305"], "a": 3, "s": "<pre class='col'>  125.340\n + 78.965\n─────────\n  204.305<\/pre><p class='tip'>Jumlahkan dari satuan. Jika hasil ≥ 10, simpan 1 ke tempat berikutnya.<\/p>", "l": 1, "id": 3}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>63.204 − 28.759<\/b> adalah …", "o": ["45.555", "34.645", "34.455", "34.445"], "a": 3, "s": "<pre class='col'>  63.204\n− 28.759\n────────\n  34.445<\/pre><p class='tip'>Susun lurus menurut nilai tempat. Jika angka atas lebih kecil, pinjam 1 dari tempat di kirinya.<\/p>", "l": 1, "id": 4}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>12.345 + 6.789 − 9.876<\/b> adalah …", "o": ["9.268", "9.258", "9.158", "10.258"], "a": 1, "s": "<p class='eq'>12.345 + 6.789 − 9.876<\/p><ol class='st'><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 12.345 + 6.789 = 19.134<\/span><b>= 19.134 − 9.876<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 19.134 − 9.876 = 9.258<\/span><b>= 9.258<\/b><\/li><\/ol>", "l": 1, "id": 5}, {"sec": "Penjumlahan & pengurangan", "t": "is", "q": "Hasil dari <b>250.000 − 187.654<\/b> adalah …", "a": 62346, "pre": "", "suf": "", "s": "<pre class='col'>  250.000\n− 187.654\n─────────\n   62.346<\/pre>", "l": 2, "id": 6}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Bilangan yang tepat untuk mengisi titik-titik: <b>… + 37.850 = 92.000<\/b> adalah …", "o": ["129.850", "54.150", "55.150", "54.050"], "a": 1, "s": "<p>Bilangan yang hilang = jumlah − bilangan yang diketahui.<\/p><pre class='col'>  92.000\n− 37.850\n────────\n  54.150<\/pre>", "l": 1, "id": 7}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Hasil dari <b>100.000 − 45.678 − 23.456<\/b> adalah …", "o": ["30.866", "31.866", "77.778", "30.876"], "a": 0, "s": "<p class='eq'>100.000 − 45.678 − 23.456<\/p><ol class='st'><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 100.000 − 45.678 = 54.322<\/span><b>= 54.322 − 23.456<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 54.322 − 23.456 = 30.866<\/span><b>= 30.866<\/b><\/li><\/ol>", "l": 1, "id": 8}, {"sec": "Penjumlahan & pengurangan", "t": "pg", "q": "Selisih <b>98.765<\/b> dan <b>56.789<\/b> adalah …", "o": ["41.986", "41.976", "155.554", "42.976"], "a": 1, "s": "<p>Selisih berarti bilangan besar dikurangi bilangan kecil.<\/p><pre class='col'>  98.765\n− 56.789\n────────\n  41.976<\/pre>", "l": 1, "id": 9}, {"sec": "Penjumlahan & pengurangan", "t": "is", "q": "Hasil dari <b>7.008 − 3.999<\/b> adalah …", "a": 3009, "pre": "", "suf": "", "s": "<pre class='col'>  7.008\n− 3.999\n───────\n  3.009<\/pre><p class='tip'>Cara cepat: 7.008 − 4.000 = 3.008, lalu tambah 1 (karena kita mengurangi 1 terlalu banyak) = 3.009.<\/p>", "l": 2, "id": 10}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>234 × 56<\/b> adalah …", "o": ["13.104", "13.114", "12.870", "13.004"], "a": 0, "s": "<p>Pecah 56 menurut nilai tempat: 50 + 6<\/p><ol class='st'><li><b>234 × 50 = 11.700<\/b><\/li><li><b>234 × 6 = 1.404<\/b><\/li><\/ol><p>Jumlahkan: 11.700 + 1.404 = <b>13.104<\/b><\/p>", "l": 1, "id": 11}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>1.205 × 34<\/b> adalah …", "o": ["39.970", "40.970", "40.980", "40.870"], "a": 1, "s": "<p>Pecah 34 menurut nilai tempat: 30 + 4<\/p><ol class='st'><li><b>1.205 × 30 = 36.150<\/b><\/li><li><b>1.205 × 4 = 4.820<\/b><\/li><\/ol><p>Jumlahkan: 36.150 + 4.820 = <b>40.970<\/b><\/p>", "l": 1, "id": 12}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>507 × 408<\/b> adalah …", "o": ["206.856", "24.336", "206.756", "206.866"], "a": 0, "s": "<p>Pecah 408 menurut nilai tempat: 400 + 8<\/p><ol class='st'><li><b>507 × 400 = 202.800<\/b><\/li><li><b>507 × 8 = 4.056<\/b><\/li><\/ol><p>Jumlahkan: 202.800 + 4.056 = <b>206.856<\/b><\/p><p class='tip'>Hati-hati dengan angka 0 di tengah: 408 = 400 + 8, bukan 40 + 8.<\/p>", "l": 1, "id": 13}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>3.400 × 250<\/b> adalah …", "o": ["849.900", "850.000", "85.000", "850.010"], "a": 1, "s": "<p>Pecah 250 menurut nilai tempat: 200 + 50<\/p><ol class='st'><li><b>3.400 × 200 = 680.000<\/b><\/li><li><b>3.400 × 50 = 170.000<\/b><\/li><\/ol><p>Jumlahkan: 680.000 + 170.000 = <b>850.000<\/b><\/p>", "l": 1, "id": 14}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>125 × 48<\/b> adalah …", "o": ["5.000", "6.000", "600", "6.250"], "a": 1, "s": "<p>Cara cepat: 48 = 8 × 6.<\/p><ol class='st'><li><b>125 × 8 = 1.000<\/b><\/li><li><b>1.000 × 6 = 6.000<\/b><\/li><\/ol>", "l": 1, "id": 15}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>25 × 36 × 4<\/b> adalah …", "o": ["3.600", "900", "3.200", "36.000"], "a": 0, "s": "<p>Kelompokkan 25 × 4 dulu (sifat asosiatif & komutatif).<\/p><ol class='st'><li><b>25 × 4 = 100<\/b><\/li><li><b>100 × 36 = 3.600<\/b><\/li><\/ol>", "l": 1, "id": 16}, {"sec": "Perkalian", "t": "is", "q": "Hasil dari <b>999 × 7<\/b> adalah …", "a": 6993, "pre": "", "suf": "", "s": "<p>999 = 1.000 − 1.<\/p><ol class='st'><li><b>1.000 × 7 = 7.000<\/b><\/li><li><b>1 × 7 = 7<\/b><\/li><li><b>7.000 − 7 = 6.993<\/b><\/li><\/ol>", "l": 2, "id": 17}, {"sec": "Perkalian", "t": "pg", "q": "Hasil dari <b>48 × 101<\/b> adalah …", "o": ["4.800", "4.848", "4.858", "4.488"], "a": 1, "s": "<p>101 = 100 + 1.<\/p><ol class='st'><li><b>48 × 100 = 4.800<\/b><\/li><li><b>48 × 1 = 48<\/b><\/li><li><b>4.800 + 48 = 4.848<\/b><\/li><\/ol>", "l": 1, "id": 18}, {"sec": "Perkalian", "t": "pg", "q": "Bilangan yang tepat untuk <b>23 × … = 1.150<\/b> adalah …", "o": ["50", "500", "5", "55"], "a": 0, "s": "<p>Faktor yang hilang = hasil kali : faktor yang diketahui.<\/p><p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 115: 115 : 23 = 5, 5 × 23 = 115, sisa 0<\/li><li>Turunkan 0 → 0: 0 : 23 = 0, sisa 0<\/li><\/ol><p>Hasil: <b>50<\/b>. Cek: 50 × 23 = 1.150 ✓<\/p>", "l": 1, "id": 19}, {"sec": "Perkalian", "t": "is", "q": "Hasil dari <b>612 × 75<\/b> adalah …", "a": 45900, "pre": "", "suf": "", "s": "<p>Pecah 75 menurut nilai tempat: 70 + 5<\/p><ol class='st'><li><b>612 × 70 = 42.840<\/b><\/li><li><b>612 × 5 = 3.060<\/b><\/li><\/ol><p>Jumlahkan: 42.840 + 3.060 = <b>45.900<\/b><\/p>", "l": 2, "id": 20}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>7.488 : 24<\/b> adalah …", "o": ["312", "322", "302", "3.012"], "a": 0, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 74: 74 : 24 = 3, 3 × 24 = 72, sisa 2<\/li><li>Turunkan 8 → 28: 28 : 24 = 1, sisa 4<\/li><li>Turunkan 8 → 48: 48 : 24 = 2, sisa 0<\/li><\/ol><p>Hasil: <b>312<\/b>. Cek: 312 × 24 = 7.488 ✓<\/p>", "l": 1, "id": 21}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>9.375 : 125<\/b> adalah …", "o": ["75", "705", "85", "76"], "a": 0, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 937: 937 : 125 = 7, 7 × 125 = 875, sisa 62<\/li><li>Turunkan 5 → 625: 625 : 125 = 5, sisa 0<\/li><\/ol><p>Hasil: <b>75<\/b>. Cek: 75 × 125 = 9.375 ✓<\/p>", "l": 1, "id": 22}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>43.200 : 36<\/b> adalah …", "o": ["12.000", "1.210", "120", "1.200"], "a": 3, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 43: 43 : 36 = 1, 1 × 36 = 36, sisa 7<\/li><li>Turunkan 2 → 72: 72 : 36 = 2, sisa 0<\/li><li>Turunkan 0 → 0: 0 : 36 = 0, sisa 0<\/li><li>Turunkan 0 → 0: 0 : 36 = 0, sisa 0<\/li><\/ol><p>Hasil: <b>1.200<\/b>. Cek: 1.200 × 36 = 43.200 ✓<\/p>", "l": 1, "id": 23}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>2.016 : 48<\/b> adalah …", "o": ["42", "32", "52", "402"], "a": 0, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 201: 201 : 48 = 4, 4 × 48 = 192, sisa 9<\/li><li>Turunkan 6 → 96: 96 : 48 = 2, sisa 0<\/li><\/ol><p>Hasil: <b>42<\/b>. Cek: 42 × 48 = 2.016 ✓<\/p>", "l": 1, "id": 24}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>85.000 : 250<\/b> adalah …", "o": ["350", "34", "3.400", "340"], "a": 3, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 850: 850 : 250 = 3, 3 × 250 = 750, sisa 100<\/li><li>Turunkan 0 → 1000: 1000 : 250 = 4, sisa 0<\/li><li>Turunkan 0 → 0: 0 : 250 = 0, sisa 0<\/li><\/ol><p>Hasil: <b>340<\/b>. Cek: 340 × 250 = 85.000 ✓<\/p>", "l": 1, "id": 25}, {"sec": "Pembagian", "t": "is", "q": "Hasil dari <b>6.552 : 13<\/b> adalah …", "a": 504, "pre": "", "suf": "", "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 65: 65 : 13 = 5, 5 × 13 = 65, sisa 0<\/li><li>Turunkan 5 → 5: 5 : 13 = 0, sisa 5<\/li><li>Turunkan 2 → 52: 52 : 13 = 4, sisa 0<\/li><\/ol><p>Hasil: <b>504<\/b>. Cek: 504 × 13 = 6.552 ✓<\/p><p class='tip'>Perhatikan: 6 : 13 belum bisa, jadi mulai dari 65. Saat 2 : 13 belum bisa, tulis 0 di hasil.<\/p>", "l": 2, "id": 26}, {"sec": "Pembagian", "t": "pg", "q": "Sisa dari pembagian <b>1.000 : 7<\/b> adalah …", "o": ["2", "4", "6", "1"], "a": 2, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 10: 10 : 7 = 1, 1 × 7 = 7, sisa 3<\/li><li>Turunkan 0 → 30: 30 : 7 = 4, sisa 2<\/li><li>Turunkan 0 → 20: 20 : 7 = 2, sisa 6<\/li><\/ol><p>Hasil: <b>142<\/b> sisa <b>6<\/b>. Cek: 142 × 7 + 6 = 1.000 ✓<\/p>", "l": 1, "id": 27}, {"sec": "Pembagian", "t": "pg", "q": "Hasil dari <b>15.120 : 12 : 6<\/b> adalah …", "o": ["210", "7.560", "2.100", "220"], "a": 0, "s": "<p class='eq'>15.120 : 12 : 6<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 15.120 : 12 = 1.260<\/span><b>= 1.260 : 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 1.260 : 6 = 210<\/span><b>= 210<\/b><\/li><\/ol><p class='tip'>Pembagian berturut-turut dikerjakan dari kiri. 12 : 6 dulu (= 2) memberi hasil yang salah, yaitu 7.560.<\/p>", "l": 1, "id": 28}, {"sec": "Pembagian", "t": "pg", "q": "Bilangan yang tepat untuk <b>… : 15 = 324<\/b> adalah …", "o": ["21", "4.800", "4.860", "3.240"], "a": 2, "s": "<p>Bilangan yang dibagi = hasil × pembagi.<\/p><ol class='st'><li><b>324 × 15 = 324 × 10 + 324 × 5 = 3.240 + 1.620 = 4.860<\/b><\/li><\/ol>", "l": 1, "id": 29}, {"sec": "Pembagian", "t": "is", "q": "Hasil dari <b>72.072 : 72<\/b> adalah …", "a": 1001, "pre": "", "suf": "", "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 72: 72 : 72 = 1, 1 × 72 = 72, sisa 0<\/li><li>Turunkan 0 → 0: 0 : 72 = 0, sisa 0<\/li><li>Turunkan 7 → 7: 7 : 72 = 0, sisa 7<\/li><li>Turunkan 2 → 72: 72 : 72 = 1, sisa 0<\/li><\/ol><p>Hasil: <b>1.001<\/b>. Cek: 1.001 × 72 = 72.072 ✓<\/p>", "l": 2, "id": 30}, {"sec": "Sifat operasi", "t": "pg", "q": "Kesamaan <b>345 + 278 = 278 + 345<\/b> menunjukkan sifat …", "o": ["Komutatif (pertukaran)", "Asosiatif (pengelompokan)", "Distributif (penyebaran)", "Identitas"], "a": 0, "s": "<p>Urutan bilangan ditukar dan hasilnya tetap sama. Itulah <b>sifat komutatif<\/b>.<\/p>", "l": 1, "id": 31}, {"sec": "Sifat operasi", "t": "pg", "q": "Kesamaan <b>(25 × 7) × 4 = 25 × (7 × 4)<\/b> menunjukkan sifat …", "o": ["Komutatif", "Asosiatif", "Distributif", "Tertutup"], "a": 1, "s": "<p>Urutan bilangan tetap, yang berubah hanya pengelompokannya (letak kurung). Itulah <b>sifat asosiatif<\/b>.<\/p>", "l": 1, "id": 32}, {"sec": "Sifat operasi", "t": "pg", "q": "Bentuk yang sama nilainya dengan <b>12 × (30 + 5)<\/b> adalah …", "o": ["12 × 30 + 5", "12 × 30 + 12 × 5", "12 + 30 × 5", "(12 × 30) × (12 × 5)"], "a": 1, "s": "<p>Sifat distributif: a × (b + c) = a × b + a × c.<\/p><p>12 × (30 + 5) = 12 × 30 + 12 × 5 = 360 + 60 = <b>420<\/b>.<\/p>", "l": 1, "id": 33}, {"sec": "Sifat operasi", "t": "pg", "q": "Hasil dari <b>47 × 98 + 47 × 2<\/b> adalah …", "o": ["4.700", "4.606", "9.400", "4.794"], "a": 0, "s": "<p>Cara cepat (distributif): 47 × 98 + 47 × 2 = 47 × (98 + 2) = 47 × 100 = <b>4.700<\/b>.<\/p>", "l": 1, "id": 34}, {"sec": "Sifat operasi", "t": "pg", "q": "Hasil dari <b>36 × 99<\/b> adalah …", "o": ["3.465", "3.564", "3.536", "3.600"], "a": 1, "s": "<p>99 = 100 − 1, jadi 36 × 99 = 36 × 100 − 36 × 1 = 3.600 − 36 = <b>3.564<\/b>.<\/p>", "l": 1, "id": 35}, {"sec": "Sifat operasi", "t": "pg", "q": "Pernyataan berikut yang <b>salah<\/b> adalah …", "o": ["8 + 15 = 15 + 8", "8 × 15 = 15 × 8", "80 − 15 = 15 − 80", "(8 + 15) + 5 = 8 + (15 + 5)"], "a": 2, "s": "<p>Pengurangan <b>tidak<\/b> bersifat komutatif: 80 − 15 = 65, sedangkan 15 − 80 tidak menghasilkan bilangan cacah.<\/p>", "l": 1, "id": 36}, {"sec": "Sifat operasi", "t": "is", "q": "Hasil dari <b>125 × 37 × 8<\/b> adalah …", "a": 37000, "pre": "", "suf": "", "s": "<p>Kelompokkan 125 × 8 dulu: 125 × 8 = 1.000.<\/p><p>1.000 × 37 = <b>37.000<\/b>.<\/p>", "l": 2, "id": 37}, {"sec": "Sifat operasi", "t": "pg", "q": "Hasil dari <b>64 × 25<\/b> adalah …", "o": ["1.500", "1.625", "1.600", "16.000"], "a": 2, "s": "<p>25 = 100 : 4, jadi 64 × 25 = 64 × 100 : 4 = 6.400 : 4 = <b>1.600<\/b>.<\/p><p>Bisa juga: 64 × 25 = 16 × (4 × 25) = 16 × 100 = 1.600.<\/p>", "l": 1, "id": 38}, {"sec": "Sifat operasi", "t": "pg", "q": "Hasil dari <b>58 × 13 − 58 × 3<\/b> adalah …", "o": ["754", "590", "580", "2.088"], "a": 2, "s": "<p>Distributif: 58 × 13 − 58 × 3 = 58 × (13 − 3) = 58 × 10 = <b>580<\/b>.<\/p>", "l": 1, "id": 39}, {"sec": "Sifat operasi", "t": "pg", "q": "Hasil dari <b>1.250 + 3.875 + 750 + 125<\/b> adalah …", "o": ["6.100", "6.000", "5.000", "5.900"], "a": 1, "s": "<p>Pasangkan yang mudah (komutatif & asosiatif):<\/p><ol class='st'><li><b>1.250 + 750 = 2.000<\/b><\/li><li><b>3.875 + 125 = 4.000<\/b><\/li><li><b>2.000 + 4.000 = 6.000<\/b><\/li><\/ol>", "l": 1, "id": 40}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>48 + 12 × 5<\/b> adalah …", "o": ["8", "118", "108", "300"], "a": 2, "s": "<p class='eq'>48 + 12 × 5<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 12 × 5 = 60<\/span><b>= 48 + 60<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 48 + 60 = 108<\/span><b>= 108<\/b><\/li><\/ol>", "l": 1, "id": 41}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>120 − 60 : 4<\/b> adalah …", "o": ["105", "15", "115", "5"], "a": 0, "s": "<p class='eq'>120 − 60 : 4<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 60 : 4 = 15<\/span><b>= 120 − 15<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 120 − 15 = 105<\/span><b>= 105<\/b><\/li><\/ol>", "l": 1, "id": 42}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>36 : 4 × 3<\/b> adalah …", "o": ["3", "37", "27", "28"], "a": 2, "s": "<p class='eq'>36 : 4 × 3<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 36 : 4 = 9<\/span><b>= 9 × 3<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 9 × 3 = 27<\/span><b>= 27<\/b><\/li><\/ol>", "l": 1, "id": 43}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>250 − 45 + 15<\/b> adalah …", "o": ["120", "220", "190", "230"], "a": 1, "s": "<p class='eq'>250 − 45 + 15<\/p><ol class='st'><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 250 − 45 = 205<\/span><b>= 205 + 15<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 205 + 15 = 220<\/span><b>= 220<\/b><\/li><\/ol>", "l": 1, "id": 44}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>18 × 4 − 96 : 8<\/b> adalah …", "o": ["60", "70", "61", "80"], "a": 0, "s": "<p class='eq'>18 × 4 − 96 : 8<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 18 × 4 = 72<\/span><b>= 72 − 96 : 8<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 96 : 8 = 12<\/span><b>= 72 − 12<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 72 − 12 = 60<\/span><b>= 60<\/b><\/li><\/ol>", "l": 2, "id": 45}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>500 − 25 × 12 + 80<\/b> adalah …", "o": ["280", "290", "120", "5.780"], "a": 0, "s": "<p class='eq'>500 − 25 × 12 + 80<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 25 × 12 = 300<\/span><b>= 500 − 300 + 80<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 500 − 300 = 200<\/span><b>= 200 + 80<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 200 + 80 = 280<\/span><b>= 280<\/b><\/li><\/ol>", "l": 2, "id": 46}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>144 : 12 × 5 + 30<\/b> adalah …", "o": ["90", "100", "110", "91"], "a": 0, "s": "<p class='eq'>144 : 12 × 5 + 30<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 144 : 12 = 12<\/span><b>= 12 × 5 + 30<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 12 × 5 = 60<\/span><b>= 60 + 30<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 60 + 30 = 90<\/span><b>= 90<\/b><\/li><\/ol>", "l": 2, "id": 47}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>1.000 − 360 : 9 × 6<\/b> adalah …", "o": ["993", "760", "660", "770"], "a": 1, "s": "<p class='eq'>1.000 − 360 : 9 × 6<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 360 : 9 = 40<\/span><b>= 1.000 − 40 × 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 40 × 6 = 240<\/span><b>= 1.000 − 240<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 1.000 − 240 = 760<\/span><b>= 760<\/b><\/li><\/ol>", "l": 2, "id": 48}, {"sec": "Operasi campuran", "t": "is", "q": "Hasil dari <b>75 + 25 × 8 − 150 : 5<\/b> adalah …", "a": 245, "pre": "", "suf": "", "s": "<p class='eq'>75 + 25 × 8 − 150 : 5<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 25 × 8 = 200<\/span><b>= 75 + 200 − 150 : 5<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 150 : 5 = 30<\/span><b>= 75 + 200 − 30<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 75 + 200 = 275<\/span><b>= 275 − 30<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 275 − 30 = 245<\/span><b>= 245<\/b><\/li><\/ol>", "l": 2, "id": 49}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>64 : 8 : 2<\/b> adalah …", "o": ["4", "16", "5", "14"], "a": 0, "s": "<p class='eq'>64 : 8 : 2<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 64 : 8 = 8<\/span><b>= 8 : 2<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 8 : 2 = 4<\/span><b>= 4<\/b><\/li><\/ol>", "l": 1, "id": 50}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>2.500 − 1.250 : 25 × 4<\/b> adalah …", "o": ["2.310", "2.487", "2.300", "200"], "a": 2, "s": "<p class='eq'>2.500 − 1.250 : 25 × 4<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 1.250 : 25 = 50<\/span><b>= 2.500 − 50 × 4<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 50 × 4 = 200<\/span><b>= 2.500 − 200<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 2.500 − 200 = 2.300<\/span><b>= 2.300<\/b><\/li><\/ol>", "l": 2, "id": 51}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>35 × 20 − 35 × 18<\/b> adalah …", "o": ["71", "11.970", "70", "80"], "a": 2, "s": "<p class='eq'>35 × 20 − 35 × 18<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 35 × 20 = 700<\/span><b>= 700 − 35 × 18<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 35 × 18 = 630<\/span><b>= 700 − 630<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 700 − 630 = 70<\/span><b>= 70<\/b><\/li><\/ol>", "l": 2, "id": 52}, {"sec": "Operasi campuran", "t": "is", "q": "Hasil dari <b>960 : 16 + 24 × 15<\/b> adalah …", "a": 420, "pre": "", "suf": "", "s": "<p class='eq'>960 : 16 + 24 × 15<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 960 : 16 = 60<\/span><b>= 60 + 24 × 15<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 24 × 15 = 360<\/span><b>= 60 + 360<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 60 + 360 = 420<\/span><b>= 420<\/b><\/li><\/ol>", "l": 2, "id": 53}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>81 − 9 × 9 + 9 : 9<\/b> adalah …", "o": ["9", "1", "73", "2"], "a": 1, "s": "<p class='eq'>81 − 9 × 9 + 9 : 9<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 9 × 9 = 81<\/span><b>= 81 − 81 + 9 : 9<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 9 : 9 = 1<\/span><b>= 81 − 81 + 1<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 81 − 81 = 0<\/span><b>= 0 + 1<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 0 + 1 = 1<\/span><b>= 1<\/b><\/li><\/ol>", "l": 2, "id": 54}, {"sec": "Operasi campuran", "t": "pg", "q": "Hasil dari <b>7.200 : 80 × 15 − 350<\/b> adalah …", "o": ["900", "5", "1.010", "1.000"], "a": 3, "s": "<p class='eq'>7.200 : 80 × 15 − 350<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 7.200 : 80 = 90<\/span><b>= 90 × 15 − 350<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 90 × 15 = 1.350<\/span><b>= 1.350 − 350<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 1.350 − 350 = 1.000<\/span><b>= 1.000<\/b><\/li><\/ol>", "l": 2, "id": 55}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>(48 + 12) × 5<\/b> adalah …", "o": ["108", "300", "310", "200"], "a": 1, "s": "<p class='eq'>(48 + 12) × 5<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 48 + 12 = 60<\/span><b>= 60 × 5<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 60 × 5 = 300<\/span><b>= 300<\/b><\/li><\/ol>", "l": 2, "id": 56}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>120 − (60 + 40) : 4<\/b> adalah …", "o": ["95", "25", "5", "105"], "a": 0, "s": "<p class='eq'>120 − (60 + 40) : 4<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 60 + 40 = 100<\/span><b>= 120 − 100 : 4<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 100 : 4 = 25<\/span><b>= 120 − 25<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 120 − 25 = 95<\/span><b>= 95<\/b><\/li><\/ol>", "l": 2, "id": 57}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>(250 − 50) : (8 + 2)<\/b> adalah …", "o": ["21", "30", "27", "20"], "a": 3, "s": "<p class='eq'>(250 − 50) : (8 + 2)<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 250 − 50 = 200<\/span><b>= 200 : (8 + 2)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 8 + 2 = 10<\/span><b>= 200 : 10<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 200 : 10 = 20<\/span><b>= 20<\/b><\/li><\/ol>", "l": 2, "id": 58}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>15 × (36 − 18 : 3)<\/b> adalah …", "o": ["460", "90", "174", "450"], "a": 3, "s": "<p class='eq'>15 × (36 − 18 : 3)<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 18 : 3 = 6<\/span><b>= 15 × (36 − 6)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 36 − 6 = 30<\/span><b>= 15 × 30<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 15 × 30 = 450<\/span><b>= 450<\/b><\/li><\/ol>", "l": 2, "id": 59}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>(1.200 + 800) : 50 × 3<\/b> adalah …", "o": ["120", "130", "13", "20"], "a": 0, "s": "<p class='eq'>(1.200 + 800) : 50 × 3<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 1.200 + 800 = 2.000<\/span><b>= 2.000 : 50 × 3<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 2.000 : 50 = 40<\/span><b>= 40 × 3<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 40 × 3 = 120<\/span><b>= 120<\/b><\/li><\/ol>", "l": 2, "id": 60}, {"sec": "Operasi dengan kurung", "t": "is", "q": "Hasil dari <b>600 − (25 × 12 + 150)<\/b> adalah …", "a": 150, "pre": "", "suf": "", "s": "<p class='eq'>600 − (25 × 12 + 150)<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 25 × 12 = 300<\/span><b>= 600 − (300 + 150)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 300 + 150 = 450<\/span><b>= 600 − 450<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 600 − 450 = 150<\/span><b>= 150<\/b><\/li><\/ol>", "l": 2, "id": 61}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>4 × (125 + 75) − 8 × 25<\/b> adalah …", "o": ["4.800", "14.175", "600", "610"], "a": 2, "s": "<p class='eq'>4 × (125 + 75) − 8 × 25<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 125 + 75 = 200<\/span><b>= 4 × 200 − 8 × 25<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 4 × 200 = 800<\/span><b>= 800 − 8 × 25<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 8 × 25 = 200<\/span><b>= 800 − 200<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 800 − 200 = 600<\/span><b>= 600<\/b><\/li><\/ol>", "l": 2, "id": 62}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>(72 : 8 + 11) × (45 − 40)<\/b> adalah …", "o": ["110", "100", "860", "101"], "a": 1, "s": "<p class='eq'>(72 : 8 + 11) × (45 − 40)<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 72 : 8 = 9<\/span><b>= (9 + 11) × (45 − 40)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 9 + 11 = 20<\/span><b>= 20 × (45 − 40)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 45 − 40 = 5<\/span><b>= 20 × 5<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 20 × 5 = 100<\/span><b>= 100<\/b><\/li><\/ol>", "l": 2, "id": 63}, {"sec": "Operasi dengan kurung", "t": "pg", "q": "Hasil dari <b>1.000 : (40 − 15) × 6<\/b> adalah …", "o": ["240", "60", "6", "250"], "a": 0, "s": "<p class='eq'>1.000 : (40 − 15) × 6<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 40 − 15 = 25<\/span><b>= 1.000 : 25 × 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 1.000 : 25 = 40<\/span><b>= 40 × 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 40 × 6 = 240<\/span><b>= 240<\/b><\/li><\/ol>", "l": 2, "id": 64}, {"sec": "Operasi dengan kurung", "t": "is", "q": "Hasil dari <b>((15 + 9) × 4 − 6) : 3<\/b> adalah …", "a": 30, "pre": "", "suf": "", "s": "<p class='eq'>((15 + 9) × 4 − 6) : 3<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 15 + 9 = 24<\/span><b>= (24 × 4 − 6) : 3<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 24 × 4 = 96<\/span><b>= (96 − 6) : 3<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 96 − 6 = 90<\/span><b>= 90 : 3<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 90 : 3 = 30<\/span><b>= 30<\/b><\/li><\/ol>", "l": 2, "id": 65}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Bilangan <b>47.586<\/b> dibulatkan ke <b>ribuan<\/b> terdekat menjadi …", "o": ["48.000", "47.600", "50.000", "47.000"], "a": 0, "s": "<p>Lihat angka satu tempat di kanan ribuan, yaitu <b>5<\/b>. Karena ≥ 5, bulatkan ke atas.<\/p><p>47.586 ≈ <b>48.000<\/b><\/p>", "l": 1, "id": 66}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Bilangan <b>3.649<\/b> dibulatkan ke <b>ratusan<\/b> terdekat menjadi …", "o": ["3.600", "4.000", "3.700", "3.650"], "a": 0, "s": "<p>Lihat angka satu tempat di kanan ratusan, yaitu <b>4<\/b>. Karena &lt; 5, bulatkan ke bawah.<\/p><p>3.649 ≈ <b>3.600<\/b><\/p>", "l": 1, "id": 67}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Bilangan <b>85.500<\/b> dibulatkan ke <b>puluhan ribu<\/b> terdekat menjadi …", "o": ["85.000", "90.000", "80.000", "86.000"], "a": 1, "s": "<p>Lihat angka satu tempat di kanan puluhan ribu, yaitu <b>5<\/b>. Karena ≥ 5, bulatkan ke atas.<\/p><p>85.500 ≈ <b>90.000<\/b><\/p>", "l": 1, "id": 68}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Taksiran <b>4.879 + 3.212<\/b> dengan membulatkan ke ribuan terdekat adalah …", "o": ["9.000", "7.000", "8.100", "8.000"], "a": 3, "s": "<p>4.879 ≈ 5.000 dan 3.212 ≈ 3.000.<\/p><p>Taksiran: 5.000 + 3.000 = <b>8.000<\/b>. (Hasil sebenarnya 8.091, memang dekat.)<\/p>", "l": 1, "id": 69}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Taksiran terbaik untuk <b>398 × 21<\/b> adalah …", "o": ["6.000", "8.000", "800", "80.000"], "a": 1, "s": "<p>398 ≈ 400 dan 21 ≈ 20.<\/p><p>400 × 20 = <b>8.000<\/b>. (Hasil sebenarnya 8.358.)<\/p>", "l": 1, "id": 70}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Taksiran terbaik untuk <b>6.315 : 79<\/b> adalah …", "o": ["8", "800", "80", "60"], "a": 2, "s": "<p>79 ≈ 80. Pilih bilangan dekat 6.315 yang mudah dibagi 80, yaitu 6.400.<\/p><p>6.400 : 80 = <b>80<\/b>. (Hasil sebenarnya sekitar 79,9.)<\/p>", "l": 1, "id": 71}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Hasil <b>1.999 × 51<\/b> paling dekat dengan …", "o": ["10.000", "1.000.000", "120.000", "100.000"], "a": 3, "s": "<p>1.999 ≈ 2.000 dan 51 ≈ 50.<\/p><p>2.000 × 50 = <b>100.000<\/b>. (Hasil sebenarnya 101.949.)<\/p>", "l": 1, "id": 72}, {"sec": "Pembulatan & taksiran", "t": "is", "q": "Bilangan <b>12.950<\/b> dibulatkan ke <b>ratusan<\/b> terdekat menjadi …", "a": 13000, "pre": "", "suf": "", "s": "<p>Angka puluhan adalah <b>5<\/b>, jadi bulatkan ke atas: 12.900 naik menjadi 13.000.<\/p><p>12.950 ≈ <b>13.000<\/b>.<\/p><p class='tip'>Jebakan: banyak yang menulis 12.1000. Ingat, 129 ratus + 1 ratus = 130 ratus = 13.000.<\/p>", "l": 2, "id": 73}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Bilangan berikut yang jika dibulatkan ke <b>ribuan<\/b> terdekat menjadi <b>7.000<\/b> adalah …", "o": ["6.499", "7.501", "6.502", "7.600"], "a": 2, "s": "<p>Bilangan yang dibulatkan menjadi 7.000 berada dari 6.500 sampai 7.499.<\/p><ul><li>6.499 → 6.000<\/li><li>7.501 → 8.000<\/li><li><b>6.502 → 7.000 ✓<\/b><\/li><li>7.600 → 8.000<\/li><\/ul>", "l": 1, "id": 74}, {"sec": "Pembulatan & taksiran", "t": "pg", "q": "Ibu berbelanja Rp18.900, Rp31.200, dan Rp9.750. Taksiran total belanja (dibulatkan ke ribuan terdekat) adalah …", "o": ["Rp61.000", "Rp58.000", "Rp60.000", "Rp59.000"], "a": 2, "s": "<p>Rp18.900 ≈ Rp19.000; Rp31.200 ≈ Rp31.000; Rp9.750 ≈ Rp10.000.<\/p><p>Taksiran: 19.000 + 31.000 + 10.000 = <b>Rp60.000<\/b>.<\/p>", "l": 1, "id": 75}, {"sec": "Soal cerita", "t": "pg", "q": "Sebuah toko memiliki 2.450 buku. Sebanyak 1.275 buku terjual, kemudian datang kiriman 860 buku. Banyak buku di toko sekarang adalah …", "o": ["2.035 buku", "4.585 buku", "2.045 buku", "315 buku"], "a": 0, "s": "<p>Terjual → dikurangi, datang → ditambah.<\/p><p class='eq'>2.450 − 1.275 + 860<\/p><ol class='st'><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 2.450 − 1.275 = 1.175<\/span><b>= 1.175 + 860<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 1.175 + 860 = 2.035<\/span><b>= 2.035<\/b><\/li><\/ol>", "l": 2, "id": 76}, {"sec": "Soal cerita", "t": "pg", "q": "Ada 36 kotak pensil. Setiap kotak berisi 24 pensil. Semua pensil dibagikan sama rata kepada 48 siswa. Setiap siswa mendapat …", "o": ["864 pensil", "24 pensil", "18 pensil", "12 pensil"], "a": 2, "s": "<p>Cari jumlah pensil (×), lalu bagi rata (:).<\/p><p class='eq'>36 × 24 : 48<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 36 × 24 = 864<\/span><b>= 864 : 48<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 864 : 48 = 18<\/span><b>= 18<\/b><\/li><\/ol>", "l": 2, "id": 77}, {"sec": "Soal cerita", "t": "pg", "q": "Ani menabung Rp7.500 setiap hari selama 4 minggu. Jumlah tabungan Ani adalah …", "o": ["Rp52.500", "Rp200.000", "Rp30.000", "Rp210.000"], "a": 3, "s": "<p>4 minggu = 4 × 7 = 28 hari.<\/p><p class='eq'>7.500 × 28<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 7.500 × 28 = 210.000<\/span><b>= 210.000<\/b><\/li><\/ol>", "l": 2, "id": 78}, {"sec": "Soal cerita", "t": "is", "q": "Sekolah memesan 1.250 kue. Kue dikemas dalam kotak, setiap kotak berisi 25 kue. Banyak kotak yang diperlukan adalah …", "a": 50, "pre": "", "suf": " kotak", "s": "<p class='eq'>1.250 : 25<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 1.250 : 25 = 50<\/span><b>= 50<\/b><\/li><\/ol>", "l": 2, "id": 79}, {"sec": "Soal cerita", "t": "pg", "q": "Pak Budi memiliki 3 karung beras, masing-masing 25 kg. Sebanyak 48 kg terjual. Sisanya dibagi sama rata ke dalam 9 kantong. Berat beras setiap kantong adalah …", "o": ["9 kg", "5 kg", "27 kg", "3 kg"], "a": 3, "s": "<p class='eq'>(3 × 25 − 48) : 9<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 3 × 25 = 75<\/span><b>= (75 − 48) : 9<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 75 − 48 = 27<\/span><b>= 27 : 9<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 27 : 9 = 3<\/span><b>= 3<\/b><\/li><\/ol>", "l": 2, "id": 80}, {"sec": "Soal cerita", "t": "pg", "q": "Sebanyak 1.000 siswa ikut karyawisata. Satu bus dapat mengangkut 45 siswa. Paling sedikit, banyak bus yang diperlukan adalah …", "o": ["21 bus", "22 bus", "23 bus", "25 bus"], "a": 2, "s": "<p>Bagi bersusun (porogapit):<\/p><ol class='st'><li>Ambil 100: 100 : 45 = 2, 2 × 45 = 90, sisa 10<\/li><li>Turunkan 0 → 100: 100 : 45 = 2, sisa 10<\/li><\/ol><p>Hasil: <b>22<\/b> sisa <b>10<\/b>. Cek: 22 × 45 + 10 = 1.000 ✓<\/p><p>22 bus mengangkut 990 siswa, dan masih ada 10 siswa. Mereka butuh 1 bus lagi, jadi paling sedikit <b>23 bus<\/b>.<\/p><p class='tip'>Kata kunci “paling sedikit … diperlukan”: kalau ada sisa, hasil bagi dibulatkan ke atas.<\/p>", "l": 1, "id": 81}, {"sec": "Soal cerita", "t": "pg", "q": "Harga 1 buku Rp4.500 dan 1 pensil Rp2.500. Rina membeli 12 buku dan 8 pensil, lalu membayar dengan uang Rp100.000. Uang kembalian Rina adalah …", "o": ["Rp36.000", "Rp16.000", "Rp26.000", "Rp74.000"], "a": 2, "s": "<p class='eq'>100.000 − (12 × 4.500 + 8 × 2.500)<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 12 × 4.500 = 54.000<\/span><b>= 100.000 − (54.000 + 8 × 2.500)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 8 × 2.500 = 20.000<\/span><b>= 100.000 − (54.000 + 20.000)<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 54.000 + 20.000 = 74.000<\/span><b>= 100.000 − 74.000<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 100.000 − 74.000 = 26.000<\/span><b>= 26.000<\/b><\/li><\/ol>", "l": 2, "id": 82}, {"sec": "Soal cerita", "t": "pg", "q": "Sebuah kebun memiliki 24 baris pohon. Setiap baris ada 35 pohon. Sebanyak 128 pohon mati. Banyak pohon yang masih hidup adalah …", "o": ["702 pohon", "840 pohon", "968 pohon", "712 pohon"], "a": 3, "s": "<p class='eq'>24 × 35 − 128<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 24 × 35 = 840<\/span><b>= 840 − 128<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 840 − 128 = 712<\/span><b>= 712<\/b><\/li><\/ol>", "l": 2, "id": 83}, {"sec": "Soal cerita", "t": "is", "q": "Sebuah pabrik memproduksi 1.560 botol setiap jam. Pabrik bekerja 8 jam sehari selama 6 hari. Banyak botol yang diproduksi adalah …", "a": 74880, "pre": "", "suf": " botol", "s": "<p class='eq'>1.560 × 8 × 6<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 1.560 × 8 = 12.480<\/span><b>= 12.480 × 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 12.480 × 6 = 74.880<\/span><b>= 74.880<\/b><\/li><\/ol>", "l": 2, "id": 84}, {"sec": "Soal cerita", "t": "pg", "q": "Sebanyak 360 apel dikemas dalam keranjang, setiap keranjang berisi 24 apel. Setiap keranjang dijual Rp30.000. Jika semua terjual, uang yang diperoleh adalah …", "o": ["Rp300.000", "Rp15.000", "Rp10.800.000", "Rp450.000"], "a": 3, "s": "<p class='eq'>360 : 24 × 30.000<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 360 : 24 = 15<\/span><b>= 15 × 30.000<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 15 × 30.000 = 450.000<\/span><b>= 450.000<\/b><\/li><\/ol>", "l": 2, "id": 85}, {"sec": "Soal cerita", "t": "pg", "q": "Ibu membeli 5 kotak telur, setiap kotak berisi 30 butir. Sebanyak 12 butir pecah. Sisanya dibagikan sama rata kepada 6 tetangga. Kalimat matematika yang tepat adalah …", "o": ["5 × 30 − 12 : 6", "(5 × 30 − 12) : 6", "5 × (30 − 12) : 6", "(5 + 30 − 12) : 6"], "a": 1, "s": "<p class='eq'>(5 × 30 − 12) : 6<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 5 × 30 = 150<\/span><b>= (150 − 12) : 6<\/b><\/li><li><span class='why'>kerjakan yang di dalam kurung dulu: 150 − 12 = 138<\/span><b>= 138 : 6<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 138 : 6 = 23<\/span><b>= 23<\/b><\/li><\/ol><p>Kurung diperlukan agar pengurangan (telur pecah) dikerjakan <b>sebelum<\/b> dibagi. Setiap tetangga mendapat <b>23 butir<\/b>.<\/p>", "l": 2, "id": 86}, {"sec": "Soal cerita", "t": "pg", "q": "Sebanyak 4.800 buku disusun sama banyak di 15 rak. Kemudian 3 rak beserta isinya dipindahkan ke ruang lain. Banyak buku yang tersisa adalah …", "o": ["960 buku", "3.840 buku", "3.200 buku", "4.797 buku"], "a": 1, "s": "<p>Tersisa 15 − 3 = 12 rak. Isi tiap rak = 4.800 : 15.<\/p><p class='eq'>4.800 : 15 × 12<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 4.800 : 15 = 320<\/span><b>= 320 × 12<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 320 × 12 = 3.840<\/span><b>= 3.840<\/b><\/li><\/ol>", "l": 2, "id": 87}, {"sec": "Soal cerita", "t": "pg", "q": "Tinggi gedung A 156 m. Gedung B 89 m lebih rendah daripada gedung A. Tinggi gedung C dua kali tinggi gedung B. Tinggi gedung C adalah …", "o": ["134 m", "245 m", "67 m", "490 m"], "a": 0, "s": "<p>Tinggi B = 156 − 89; tinggi C = 2 × B.<\/p><p class='eq'>(156 − 89) × 2<\/p><ol class='st'><li><span class='why'>kerjakan yang di dalam kurung dulu: 156 − 89 = 67<\/span><b>= 67 × 2<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 67 × 2 = 134<\/span><b>= 134<\/b><\/li><\/ol>", "l": 2, "id": 88}, {"sec": "Soal cerita", "t": "pg", "q": "Dika punya Rp250.000. Ia membeli 6 kaos seharga Rp35.000 per kaos. Sisa uangnya dibelikan topi seharga Rp13.000 per topi. Paling banyak topi yang dapat dibeli adalah …", "o": ["2 topi", "3 topi", "19 topi", "4 topi"], "a": 1, "s": "<p class='eq'>250.000 − 6 × 35.000<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 6 × 35.000 = 210.000<\/span><b>= 250.000 − 210.000<\/b><\/li><li><span class='why'>+ dan − dikerjakan dari kiri ke kanan: 250.000 − 210.000 = 40.000<\/span><b>= 40.000<\/b><\/li><\/ol><p>Rp40.000 : Rp13.000 = 3 sisa Rp1.000. Uang tidak cukup untuk topi ke-4, jadi paling banyak <b>3 topi<\/b>.<\/p><p class='tip'>Kata kunci “paling banyak dapat dibeli”: sisa pembagian diabaikan (bulatkan ke bawah).<\/p>", "l": 1, "id": 89}, {"sec": "Soal cerita", "t": "is", "q": "Sebuah gedung memiliki 12 lantai. Setiap lantai ada 18 ruang, dan setiap ruang berisi 32 kursi. Banyak kursi seluruhnya adalah …", "a": 6912, "pre": "", "suf": " kursi", "s": "<p class='eq'>12 × 18 × 32<\/p><ol class='st'><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 12 × 18 = 216<\/span><b>= 216 × 32<\/b><\/li><li><span class='why'>× dan : dikerjakan lebih dulu, dari kiri: 216 × 32 = 6.912<\/span><b>= 6.912<\/b><\/li><\/ol>", "l": 2, "id": 90}, {"sec": "PG kompleks (MCMA)", "t": "mc", "q": "Pilih <b>semua<\/b> bentuk yang hasilnya <b>120<\/b>.", "o": ["8 × 15", "60 + 60 : 2", "(100 − 40) × 2", "150 − 15 × 2", "480 : 4 : 2"], "a": [true, false, true, true, false], "s": "<ul><li>8 × 15 = 120 ✓<\/li><li>60 + 60 : 2 = 90 ✗<\/li><li>(100 − 40) × 2 = 120 ✓<\/li><li>150 − 15 × 2 = 120 ✓<\/li><li>480 : 4 : 2 = 60 ✗<\/li><\/ul>", "l": 2, "id": 91}, {"sec": "PG kompleks (MCMA)", "t": "mc", "q": "Pilih <b>semua<\/b> bentuk yang nilainya sama dengan <b>24 × 15<\/b>.", "o": ["24 × 10 + 24 × 5", "24 × 10 × 24 × 5", "12 × 30", "15 × 24", "24 + 15"], "a": [true, false, true, true, false], "s": "<p>24 × 15 = 360.<\/p><ul><li>24 × 10 + 24 × 5 = 240 + 120 = 360 ✓ (distributif)<\/li><li>24 × 10 × 24 × 5 = 28.800 ✗<\/li><li>12 × 30 = 360 ✓ (setengahkan satu, gandakan yang lain)<\/li><li>15 × 24 = 360 ✓ (komutatif)<\/li><li>24 + 15 = 39 ✗<\/li><\/ul>", "l": 2, "id": 92}, {"sec": "PG kompleks (MCMA)", "t": "mc", "q": "Pilih <b>semua<\/b> pembagian yang menghasilkan <b>sisa 3<\/b>.", "o": ["23 : 5", "45 : 6", "50 : 7", "67 : 8", "90 : 9"], "a": [true, true, false, true, false], "s": "<ul><li>23 : 5 = 4 sisa 3 ✓<\/li><li>45 : 6 = 7 sisa 3 ✓<\/li><li>50 : 7 = 7 sisa 1 ✗<\/li><li>67 : 8 = 8 sisa 3 ✓<\/li><li>90 : 9 = 10 sisa 0 ✗<\/li><\/ul>", "l": 2, "id": 93}, {"sec": "PG kompleks (MCMA)", "t": "mc", "q": "Pilih <b>semua<\/b> bilangan yang jika dibulatkan ke <b>ratusan<\/b> terdekat menjadi <b>2.400<\/b>.", "o": ["2.351", "2.449", "2.450", "2.349", "2.405"], "a": [true, true, false, false, true], "s": "<p>Yang dibulatkan menjadi 2.400 adalah 2.350 sampai 2.449.<\/p><ul><li>2.351 → 2.400 ✓<\/li><li>2.449 → 2.400 ✓<\/li><li>2.450 → 2.500 ✗<\/li><li>2.349 → 2.300 ✗<\/li><li>2.405 → 2.400 ✓<\/li><\/ul>", "l": 2, "id": 94}, {"sec": "PG kompleks (MCMA)", "t": "mc", "q": "Pilih <b>semua<\/b> bentuk yang hasilnya <b>lebih dari 500<\/b>.", "o": ["25 × 21", "1.000 − 25 × 20", "2.400 : 4", "48 × 10 + 48", "9.000 : 18"], "a": [true, false, true, true, false], "s": "<ul><li>25 × 21 = 525 ✓<\/li><li>1.000 − 25 × 20 = 500 ✗<\/li><li>2.400 : 4 = 600 ✓<\/li><li>48 × 10 + 48 = 528 ✓<\/li><li>9.000 : 18 = 500 ✗<\/li><\/ul>", "l": 2, "id": 95}, {"sec": "PG kompleks (kategori)", "t": "kt", "q": "Tentukan <b>Benar<\/b> atau <b>Salah<\/b> untuk setiap pernyataan tentang urutan operasi.", "o": ["Pada 20 + 30 × 2, perkalian dikerjakan lebih dulu.", "Pembagian selalu dikerjakan sebelum perkalian.", "100 − 20 + 5 = 75", "Operasi di dalam kurung dikerjakan paling awal."], "a": [true, false, false, true], "s": "<ul><li>Benar: × dikerjakan sebelum +, jadi 20 + 60 = 80.<\/li><li>Salah: × dan : setara, dikerjakan dari kiri ke kanan.<\/li><li>Salah: dari kiri, 100 − 20 = 80, lalu 80 + 5 = <b>85<\/b>.<\/li><li>Benar.<\/li><\/ul>", "l": 2, "id": 96}, {"sec": "PG kompleks (kategori)", "t": "kt", "q": "Tentukan <b>Benar<\/b> atau <b>Salah<\/b> untuk setiap hasil perhitungan.", "o": ["456 + 789 = 1.245", "1.000 − 456 = 554", "25 × 44 = 1.100", "3.600 : 24 = 150"], "a": [true, false, true, true], "s": "<ul><li>456 + 789 = 1.245 → Benar<\/li><li>1.000 − 456 = <b>544<\/b> → Salah<\/li><li>25 × 44 = 25 × 4 × 11 = 100 × 11 = 1.100 → Benar<\/li><li>3.600 : 24 = 150 → Benar (cek: 150 × 24 = 3.600)<\/li><\/ul>", "l": 2, "id": 97}, {"sec": "PG kompleks (kategori)", "t": "kt", "q": "Untuk bilangan cacah a, b, c, tentukan <b>Benar<\/b> atau <b>Salah<\/b>.", "o": ["a × b = b × a", "a − b = b − a", "a : b = b : a", "(a + b) + c = a + (b + c)"], "a": [true, false, false, true], "s": "<ul><li>Benar: perkalian komutatif.<\/li><li>Salah: contoh 9 − 4 = 5, tetapi 4 − 9 bukan 5.<\/li><li>Salah: contoh 8 : 2 = 4, tetapi 2 : 8 bukan 4.<\/li><li>Benar: penjumlahan asosiatif.<\/li><\/ul>", "l": 2, "id": 98}, {"sec": "PG kompleks (kategori)", "t": "kt", "q": "Rina membeli 3 buku seharga Rp12.500 per buku dan 2 pulpen seharga Rp4.000 per pulpen. Ia membayar Rp50.000. Tentukan <b>Benar<\/b> atau <b>Salah<\/b>.", "o": ["Harga 3 buku adalah Rp37.500.", "Total belanja Rina adalah Rp45.500.", "Uang kembalian Rina adalah Rp5.500.", "Kalimat matematika kembaliannya: 50.000 − (3 × 12.500 + 2 × 4.000)."], "a": [true, true, false, true], "s": "<ul><li>3 × 12.500 = 37.500 → Benar<\/li><li>37.500 + 8.000 = 45.500 → Benar<\/li><li>50.000 − 45.500 = <b>4.500<\/b> → Salah<\/li><li>Benar: kurung membuat total belanja dihitung dulu.<\/li><\/ul>", "l": 2, "id": 99}, {"sec": "PG kompleks (kategori)", "t": "kt", "q": "Bilangan <b>68.472<\/b> dibulatkan. Tentukan <b>Benar<\/b> atau <b>Salah<\/b>.", "o": ["Ke puluhan terdekat: 68.470", "Ke ratusan terdekat: 68.500", "Ke ribuan terdekat: 69.000", "Ke puluhan ribu terdekat: 70.000"], "a": [true, true, false, true], "s": "<ul><li>Angka satuan 2 &lt; 5 → 68.470 → Benar<\/li><li>Angka puluhan 7 ≥ 5 → 68.500 → Benar<\/li><li>Angka ratusan 4 &lt; 5 → <b>68.000<\/b> → Salah<\/li><li>Angka ribuan 8 ≥ 5 → 70.000 → Benar<\/li><\/ul>", "l": 2, "id": 100}]};
+const fmt = n => (n < 0 ? "−" : "") + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const parseNum = s => { const t = String(s).replace(/rp|\s|\./gi, "").replace(",", "."); return t === "" || isNaN(+t) ? null : +t; };
+
+/* ---------- machine ---------- */
+const presets = ["500 − 25 × 12 + 80", "48 + 12 × 5", "36 : 4 × 3", "(72 : 8 + 11) × (45 − 40)", "[(15 + 9) × 4 − 6] : 3", "1.000 − 360 : 9 × 6"];
+const ex = document.getElementById("ex"), out = document.getElementById("out"), pre = document.getElementById("pre");
+pre.innerHTML = presets.map(p => `<button class="chip" type="button">${p}</button>`).join("");
+function tokenize(s) {
+  const t = []; const re = /\d[\d.]*|[+\-−×xX*:\/÷()\[\]]/g; let m; let rest = s.replace(re, "");
+  if (rest.trim()) return null;
+  while ((m = re.exec(s))) { const x = m[0];
+    if (/\d/.test(x[0])) t.push(+x.replace(/\./g, ""));
+    else t.push({"-":"−","x":"×","X":"×","*":"×","/":":","÷":":","[":"(","]":")"}[x] || x); }
+  return t;
+}
+const show = (t, hi) => t.map((x, i) => {
+  const s = typeof x === "number" ? fmt(x) : x === "(" || x === ")" ? x : ` ${x} `;
+  return hi === i ? `<span class="hit">${s.trim()}</span>` : s; }).join("").replace(/\( /g, "(").replace(/ \)/g, ")").replace(/ {2,}/g, " ");
+function solve(t) {
+  const st = [];
+  for (let guard = 0; t.length > 1 && guard < 60; guard++) {
+    let lo = 0, hi = t.length, inside = false;
+    const c = t.indexOf(")");
+    if (c >= 0) { hi = c; lo = t.lastIndexOf("(", c) + 1; inside = true; if (lo === 0) return {err: "Tanda kurung tidak seimbang."}; }
+    const seg = t.slice(lo, hi);
+    let i = seg.findIndex(x => x === "×" || x === ":"), why = "× dan : lebih dulu, dari kiri";
+    if (i < 0) { i = seg.findIndex(x => x === "+" || x === "−"); why = "+ dan − dari kiri ke kanan"; }
+    if (inside) why = "di dalam kurung dulu";
+    if (i < 1 || typeof seg[i-1] !== "number" || typeof seg[i+1] !== "number") return {err: "Bentuk soal belum lengkap. Periksa tanda dan angkanya."};
+    const a = seg[i-1], op = seg[i], b = seg[i+1]; let v;
+    if (op === "+") v = a + b; else if (op === "−") v = a - b; else if (op === "×") v = a * b;
+    else { if (b === 0) return {err: "Tidak bisa dibagi 0.", st}; if (a % b) return {err: `${fmt(a)} : ${fmt(b)} tidak habis dibagi (hasilnya bukan bilangan cacah, sisa ${a % b}).`, st}; v = a / b; }
+    const p = lo + i - 1;
+    t = [...t.slice(0, p), v, ...t.slice(p + 3)];
+    let ch = true; while (ch) { ch = false; for (let k = 0; k < t.length - 2; k++) if (t[k] === "(" && typeof t[k+1] === "number" && t[k+2] === ")") { t.splice(k, 3, t[k+1]); ch = true; break; } }
+    st.push({e: show(t, t.indexOf(v, Math.max(0, p - 2))), why: `${why}: ${fmt(a)} ${op} ${fmt(b)} = ${fmt(v)}`});
+  }
+  if (t.length !== 1 || typeof t[0] !== "number") return {err: "Bentuk soal belum lengkap.", st};
+  return {st, v: t[0]};
+}
+function run() {
+  const t = tokenize(ex.value);
+  [...pre.children].forEach(b => b.setAttribute("aria-pressed", b.textContent === ex.value));
+  if (!t || !t.length) { out.innerHTML = `<p class="warn">Gunakan angka dan tanda + − × : ( ) saja.</p>`; return; }
+  const r = solve(t);
+  let h = `<div class="ex" style="opacity:.75">${show(t)}</div><ol>` + (r.st || []).map(s => `<li><span class="ex">= ${s.e}</span><span class="why">${s.why}</span></li>`).join("") + "</ol>";
+  if (r.err) h += `<p class="warn">${r.err}</p>`;
+  else { h += `<div class="final">Hasil: ${fmt(r.v)}</div>`; if (r.v < 0) h += `<p class="warn">Hasilnya kurang dari 0, jadi bukan bilangan cacah.</p>`; }
+  out.innerHTML = h;
+}
+document.getElementById("go").addEventListener("click", run);
+ex.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+pre.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { ex.value = b.textContent; run(); } });
+run();
+
+/* ---------- try boxes ---------- */
+document.querySelectorAll(".try").forEach(box => {
+  const inp = box.querySelector("input"), fb = box.querySelector(".fb");
+  const chk = () => { const v = parseNum(inp.value); if (v === null) { fb.textContent = "Isi dulu jawabannya."; fb.className = "fb"; return; }
+    const ok = v === +box.dataset.a; fb.textContent = ok ? "Benar! ✓" : "Belum tepat, coba lagi."; fb.className = "fb " + (ok ? "ok" : "no"); };
+  box.querySelector("button").addEventListener("click", chk);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") chk(); });
+});
+
+/* ---------- practice ---------- */
+const TYPE = {pg: "Pilihan ganda", is: "Isian", mc: "PG kompleks · pilih semua yang benar", kt: "PG kompleks · Benar/Salah"};
+const KEY = "tka-cacah-v1"; let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const qs = document.getElementById("qs"), flt = document.getElementById("flt");
+const L = "ABCDE";
+function body(q) {
+  const n = q.id;
+  if (q.t === "pg") return `<div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="radio" name="q${n}" value="${i}"><span><b>${L[i]}.</b> ${o}</span></label>`).join("")}</div>`;
+  if (q.t === "mc") return `<div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="checkbox" value="${i}"><span class="mono">${o}</span></label>`).join("")}</div>`;
+  if (q.t === "kt") return `<table class="kt"><thead><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr></thead><tbody>${q.o.map((o, i) =>
+    `<tr><td>${o}</td><td><label><input type="radio" name="q${n}k${i}" value="1" aria-label="Benar"></label></td><td><label><input type="radio" name="q${n}k${i}" value="0" aria-label="Salah"></label></td></tr>`).join("")}</tbody></table>`;
+  return `<div class="isr">${q.pre ? `<span>${q.pre}</span>` : ""}<input inputmode="numeric" aria-label="Jawaban soal ${n}" placeholder="Jawabanmu">${q.suf ? `<span>${q.suf}</span>` : ""}</div>`;
+}
+function keyText(q) {
+  if (q.t === "pg") return `${L[q.a]}. ${q.o[q.a]}`;
+  if (q.t === "is") return (q.pre || "") + fmt(q.a) + (q.suf || "");
+  if (q.t === "mc") return q.o.filter((o, i) => q.a[i]).join("; ");
+  return q.a.map((v, i) => `${i + 1}: ${v ? "Benar" : "Salah"}`).join(" · ");
+}
+qs.innerHTML = DATA.qs.map(q => `<article class="q" id="soal-${q.id}" data-sec="${q.sec}">
+  <div class="qh"><span class="num">${q.id}</span><span class="tag">${q.sec}</span><span class="tt">${TYPE[q.t]}</span>${q.l > 1 ? `<span class="tag">Sedang</span>` : `<span class="tag">Dasar</span>`}</div>
+  <div class="qt">${q.q}</div>${body(q)}
+  <div class="act"><button class="btn chk" type="button">Periksa</button><span class="fb"></span></div>
+  <details><summary>Lihat pembahasan</summary><div class="sol"><p>Jawaban: <span class="ans">${keyText(q)}</span></p>${q.s}</div></details>
+</article>`).join("");
+
+function read(q, el) {
+  if (q.t === "pg") { const r = el.querySelector("input:checked"); return r ? +r.value : null; }
+  if (q.t === "is") return parseNum(el.querySelector(".isr input").value);
+  if (q.t === "mc") { const v = [...el.querySelectorAll(".opts input")].map(c => c.checked); return v.some(Boolean) ? v : null; }
+  const v = q.o.map((_, i) => { const r = el.querySelector(`input[name="q${q.id}k${i}"]:checked`); return r ? r.value === "1" : null; });
+  return v.includes(null) ? null : v;
+}
+function mark(q, el, val, quiet) {
+  const fb = el.querySelector(".fb");
+  if (val === null) { if (!quiet) { fb.textContent = "Jawab dulu, ya."; fb.className = "fb"; } return; }
+  let ok;
+  el.querySelectorAll(".good,.bad").forEach(x => x.classList.remove("good", "bad"));
+  if (q.t === "pg") { ok = val === q.a; const o = el.querySelectorAll(".opt"); o[q.a].classList.add("good"); if (!ok) o[val].classList.add("bad"); }
+  else if (q.t === "is") ok = val === q.a;
+  else if (q.t === "mc") { ok = val.every((v, i) => v === q.a[i]); el.querySelectorAll(".opt").forEach((o, i) => { if (q.a[i]) o.classList.add("good"); else if (val[i]) o.classList.add("bad"); }); }
+  else { ok = val.every((v, i) => v === q.a[i]); el.querySelectorAll(".kt tbody tr").forEach((r, i) => r.classList.add(val[i] === q.a[i] ? "good" : "bad")); }
+  fb.textContent = ok ? "Benar! ✓" : "Belum tepat. Lihat pembahasan.";
+  fb.className = "fb " + (ok ? "ok" : "no");
+  el.classList.toggle("right", ok); el.classList.toggle("wrong", !ok);
+  state[q.id] = {v: val, ok}; save(); tally();
+}
+function tally() {
+  const done = Object.values(state), r = done.filter(x => x.ok).length;
+  document.getElementById("score").textContent = `Benar ${r} dari ${done.length} dijawab · ${100 - done.length} belum`;
+  document.getElementById("mt").style.width = r + "%";
+}
+const byId = Object.fromEntries(DATA.qs.map(q => [q.id, q]));
+qs.addEventListener("click", e => {
+  const b = e.target.closest(".chk"); if (!b) return;
+  const el = b.closest(".q"), q = byId[+el.id.slice(5)];
+  mark(q, el, read(q, el));
+});
+qs.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".isr input")) { const el = e.target.closest(".q"); mark(byId[+el.id.slice(5)], el, read(byId[+el.id.slice(5)], el)); } });
+
+/* restore saved answers */
+for (const [id, s] of Object.entries(state)) {
+  const q = byId[id], el = document.getElementById("soal-" + id); if (!q || !el || !s) continue;
+  try {
+    if (q.t === "pg") el.querySelectorAll(".opt input")[s.v].checked = true;
+    else if (q.t === "is") el.querySelector(".isr input").value = fmt(s.v);
+    else if (q.t === "mc") el.querySelectorAll(".opts input").forEach((c, i) => c.checked = !!s.v[i]);
+    else s.v.forEach((v, i) => { el.querySelector(`input[name="q${q.id}k${i}"][value="${v ? 1 : 0}"]`).checked = true; });
+    mark(q, el, s.v, true);
+  } catch (e) { delete state[id]; }
+}
+tally();
+
+/* filters */
+const secs = ["Semua", ...DATA.secs];
+flt.innerHTML = secs.map((s, i) => `<button class="chip" type="button" aria-pressed="${i === 0}">${s} (${i ? DATA.qs.filter(q => q.sec === s).length : 100})</button>`).join("");
+flt.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  [...flt.children].forEach(c => c.setAttribute("aria-pressed", c === b));
+  const s = secs[[...flt.children].indexOf(b)];
+  qs.querySelectorAll(".q").forEach(el => el.hidden = s !== "Semua" && el.dataset.sec !== s);
+});
+let open = false;
+document.getElementById("openall").addEventListener("click", e => {
+  open = !open; qs.querySelectorAll("details").forEach(d => d.open = open);
+  e.target.textContent = open ? "Tutup semua pembahasan" : "Buka semua pembahasan";
+});
+document.getElementById("reset").addEventListener("click", () => {
+  state = {}; save();
+  qs.querySelectorAll(".q").forEach(el => { el.classList.remove("right", "wrong"); el.querySelectorAll("input").forEach(i => { i.checked = false; if (i.type !== "radio" && i.type !== "checkbox") i.value = ""; });
+    el.querySelectorAll(".good,.bad").forEach(x => x.classList.remove("good", "bad")); el.querySelector(".fb").textContent = ""; el.querySelector("details").open = false; });
+  tally();
+});
+}
+</script>
+<script>{const f=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};f();}</script>
+<style>@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}}</style>
+</body>
+</html>
