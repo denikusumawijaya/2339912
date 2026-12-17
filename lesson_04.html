@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPB dan KPK</title>
+<meta name="claude:search" content="Materi matematika interaktif tentang FPB dan KPK dalam bahasa Indonesia dengan terjemahan bahasa Inggris kecil yang bisa dinyalakan atau dimatikan. Diawali modal aturan kelas, lalu lima sub-topik: FPB, KPK, cara tabel dan diagram Venn, soal cerita FPB, dan soal cerita KPK, masing-masing dengan alat interaktif (kantong buah, lompatan katak, tabel pembagian, diagram Venn, kalender), dua contoh soal, dan 20 latihan dengan pembahasan yang bisa dibuka-tutup.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful tutor; short sentences a 6th-grader can read aloud on Zoom
+   IDEA: a pond workbook: sharing fruit into bags (HCF) and frogs meeting on a number line (LCM)
+   PICTURE: a big prime-factor Venn of 12 and 18 in the hero; live tools: fruit bags, frog hops, division table, Venn, calendar
+   COLOUR and TYPE: pond green field, lily-pad mint, sun yellow for frog A, coral for frog B; Fredoka + Nunito
+   LAYOUT: rules modal, hero, sticky section links with EN switch, five chapters each ending in its own 20 practice items */
+:root{color-scheme:light dark;--bg:light-dark(#f6fbf7,#0c1a16);--card:light-dark(#fff,#13251f);--ink:light-dark(#11302a,#e3f2ec);--soft:light-dark(#4f6b63,#9dbcb1);--pond:light-dark(#0f5c4d,#0f5c4d);--mint:light-dark(#d8f1e5,#163a30);--sun:light-dark(#f5b700,#ffcf3d);--sunb:light-dark(#fff4cc,#3b3108);--coral:light-dark(#e8553e,#ff8a73);--coralb:light-dark(#ffe6e0,#3d1a14);--both:light-dark(#2e9b6f,#4fd39c);--line:light-dark(#cfe3d9,#26443a);--red:light-dark(#c8322b,#ff7f78);--grn:light-dark(#178a4a,#5fd391)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .35em;font-weight:600}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:23px;margin-top:1.1em}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
+.en{display:block;font-size:.8em;font-style:italic;color:var(--soft);font-weight:400;line-height:1.4;margin-top:1px}
+body.noen .en{display:none}
+button,input,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--pond);background:var(--pond);color:#fff;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fig{position:relative}.fig svg{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(6,30,24,.62)}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:22px;max-width:560px;width:100%;padding:clamp(20px,4vw,32px);box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}
+.mbox h2{font-size:clamp(28px,5vw,36px)}
+.rules{list-style:none;margin:14px 0 20px;padding:0;display:grid;gap:12px}
+.rules li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:var(--mint);border-radius:14px;padding:12px}
+.rules svg{width:56px;height:56px}
+.rules b{font-size:18px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="mbox">
+  <h2 id="mt">Aturan kelas kita<span class="en">Our class rules</span></h2>
+  <p>Sebelum mulai, kita sepakati tiga aturan ini, ya!<span class="en">Before we start, let's agree on these three rules!</span></p>
+  <ol class="rules">
+   <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="8" width="32" height="22" rx="9" fill="#f5b700"/><path d="M12 30l-3 8 10-8z" fill="#f5b700"/><rect x="21" y="22" width="32" height="22" rx="9" fill="#e8553e"/><path d="M44 44l3 8-10-8z" fill="#e8553e"/><circle cx="14" cy="19" r="2.4" fill="#fff"/><circle cx="20" cy="19" r="2.4" fill="#fff"/><circle cx="26" cy="19" r="2.4" fill="#fff"/></svg>
+    <div><b>1. Berbicara secara bergantian.</b><span class="en">1. Take turns to speak.</span>Dengarkan teman sampai selesai, lalu giliranmu.<span class="en">Listen until your friend finishes, then it's your turn.</span></div></li>
+   <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="4" width="30" height="48" rx="3" fill="#0f5c4d"/><rect x="14" y="8" width="22" height="40" rx="2" fill="#d8f1e5"/><circle cx="31" cy="29" r="2.6" fill="#0f5c4d"/><path d="M44 18c5 0 8 3 8 8" stroke="#e8553e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="38" r="6" fill="#f5b700"/><path d="M46 34v5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div><b>2. Minta izin jika ingin meninggalkan kelas.</b><span class="en">2. Ask permission if you need to leave the class.</span>Tulis di chat atau angkat tangan dulu.<span class="en">Type in the chat or raise your hand first.</span></div></li>
+   <li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="16" width="32" height="24" rx="6" fill="#0f5c4d"/><path d="M34 24l12-7v22l-12-7z" fill="#0f5c4d"/><circle cx="18" cy="28" r="7" fill="#d8f1e5"/><circle cx="18" cy="28" r="3.5" fill="#0f5c4d"/><rect x="43" y="34" width="10" height="16" rx="5" fill="#e8553e"/><path d="M40 46c0 5 16 5 16 0" stroke="#e8553e" stroke-width="2.5" fill="none"/></svg>
+    <div><b>3. Nyalakan kamera dan mikrofon jika diperlukan.</b><span class="en">3. Turn on your camera and microphone when needed.</span>Saat diminta menjawab atau presentasi.<span class="en">When asked to answer or present.</span></div></li>
+  </ol>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="agree">Saya siap belajar!</button><span class="en" style="margin:0">I'm ready to learn!</span></div>
+ </div>
+</div>
+
+<style>
+.hero{background:var(--pond);color:#fff;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,56px);color:#fff}
+.hero .en{color:#bfe3d5}
+.hero p{font-size:18px;max-width:44ch}
+.pond{background:#127563;border-radius:24px;padding:12px 8px 6px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;padding:4px 12px 8px;color:#e6fff6}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>FPB dan KPK<span class="en">HCF and LCM</span></h1>
+   <p>12 = 2 × 2 × 3 dan 18 = 2 × 3 × 3. Faktor prima yang <b>sama</b> ada di tengah. Kalikan yang di tengah untuk <b>FPB</b>, kalikan semuanya untuk <b>KPK</b>.<span class="en">The <b>shared</b> prime factors sit in the middle. Multiply the middle for the <b>HCF</b>, multiply everything for the <b>LCM</b>.</span></p>
+  </div>
+  <div class="pond">
+   <div class="fig"><svg id="heroV" role="img" aria-label="Diagram Venn faktor prima 12 dan 18"></svg></div>
+   <div class="legend"><span><i class="dot" style="background:#fff"></i>FPB = 2 × 3 = 6</span><span><i class="dot" style="background:#f5b700"></i>KPK = 2 × 2 × 3 × 3 = 36</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:6px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+.nav .scroll{display:flex;gap:2px;overflow-x:auto;flex:1}
+.nav a{flex:none;padding:10px 11px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+.nav a:hover{background:var(--mint)}
+.tog{flex:none;display:flex;gap:6px}
+.tog button{min-height:40px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer;font-size:14px}
+.tog button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3a2b00}
+html{scroll-padding-top:70px}
+@media(max-width:900px){.nav{position:static}.nav .in{flex-wrap:wrap}}
+</style>
+<nav class="nav"><div class="in">
+ <div class="scroll"><a href="#fpb">1 · FPB</a><a href="#kpk">2 · KPK</a><a href="#tabel">3 · Cara tabel &amp; Venn</a><a href="#cerita-fpb">4 · Soal cerita FPB</a><a href="#cerita-kpk">5 · Soal cerita KPK</a></div>
+ <div class="tog"><button id="enBtn" aria-pressed="true">English</button><button id="rulesBtn">Aturan kelas</button></div>
+</div></nav>
+
+<style>
+.chap{border-bottom:1px solid var(--line)}
+.chap:nth-of-type(even){background:var(--card)}
+.kicker{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:var(--pond);font-size:18px}
+:root[data-theme=dark] .kicker,.kicker{color:light-dark(#0f5c4d,#6fd6b6)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.th p{margin:.3em 0 .8em}
+.key{background:var(--sunb);border-radius:14px;padding:12px 16px;margin:10px 0}
+.key b{color:inherit}
+.tool{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px}
+.chap:nth-of-type(odd) .tool{background:var(--card)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:700;font-size:15px}
+.ctrl input,.ctrl select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);width:96px}
+.note{font-size:15px;margin-top:8px}
+.eg{border:2px dashed var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.chap:nth-of-type(even) .eg{background:var(--bg)}
+.eg h4{margin:0 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:19px}
+.eg details{margin-top:6px}
+.eg .m{font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:800;color:light-dark(#0f5c4d,#6fd6b6);min-height:40px;display:flex;align-items:center;gap:6px}
+.m{font-weight:700}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+/* hundred chart */
+.hc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.hc span{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;background:var(--mint);font-weight:700;font-size:clamp(11px,1.6vw,15px);transition:background .2s}
+.hc .a{background:var(--sun);color:#3a2b00}.hc .b{background:var(--coral);color:#fff}.hc .ab{background:var(--both);color:#fff;box-shadow:0 0 0 2px var(--ink) inset}
+/* arrays */
+.arr{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.arr figure{margin:0;text-align:center;font-weight:800;font-size:14px}
+.arr .g{display:grid;gap:3px;padding:6px;border-radius:8px;background:var(--mint)}
+.arr .g i{width:9px;height:9px;border-radius:50%;background:light-dark(#0f5c4d,#6fd6b6)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;min-width:42px;padding:4px 10px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:800}
+.chip[aria-pressed=true]{background:var(--pond);border-color:var(--pond);color:#fff}
+.chip.b[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.chip.a[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3a2b00}
+table.kw{border-collapse:collapse;width:100%;font-size:16px}
+table.kw th,table.kw td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+
+<style>
+.bags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.bag{position:relative;width:74px;padding:22px 6px 8px;border-radius:10px 10px 18px 18px;background:light-dark(#0f5c4d,#1d6b5a);display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;min-height:70px}
+.bag::before{content:"";position:absolute;top:-8px;left:22px;width:26px;height:14px;border:4px solid light-dark(#0f5c4d,#1d6b5a);border-bottom:0;border-radius:14px 14px 0 0}
+.bag i{width:11px;height:11px;border-radius:50%;display:block}
+.bag .ap{background:#ff8a73}.bag .or{background:#f5b700}
+.left{margin-top:8px;font-weight:800;color:var(--red)}
+.lad{border-collapse:collapse;font-size:18px;font-weight:800;margin:4px 0}
+.lad td{padding:6px 14px;text-align:center;border-left:2px solid var(--line)}
+.lad td:first-child{border-left:0;border-right:3px solid var(--ink);color:var(--soft);min-width:44px}
+.lad tr+tr td{border-top:1px dashed var(--line)}
+.lad td.all{color:#fff;background:var(--both);border-radius:8px}
+.lad td.one{color:light-dark(#9a6a00,#ffcf3d)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.cal b{font-size:12px;text-align:center;color:var(--soft)}
+.cal span{aspect-ratio:1.15;border-radius:8px;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:14px;position:relative}
+.cal .a{background:var(--sun);color:#3a2b00}.cal .b{background:var(--coral);color:#fff}.cal .ab{background:var(--both);color:#fff;box-shadow:0 0 0 2px var(--ink) inset}
+.steps{counter-reset:k;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:k;position:relative;padding:4px 0 8px 42px}
+.steps li::before{content:counter(k);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#3a2b00;font-weight:800;display:grid;place-items:center}
+</style>
+
+<!-- ============ 1 FPB ============ -->
+<section class="band chap" id="fpb"><div class="wrap">
+ <div class="kicker">Sub-topik 1<span class="en">Sub-topic 1</span></div>
+ <h2>FPB: Faktor Persekutuan Terbesar<span class="en">HCF: Highest Common Factor</span></h2>
+ <div class="two">
+  <div class="th">
+   <p><b>Faktor</b> adalah bilangan yang membagi habis sebuah bilangan. Faktor 12: 1, 2, 3, 4, 6, 12.<span class="en">A <b>factor</b> divides a number exactly. Factors of 12: 1, 2, 3, 4, 6, 12.</span></p>
+   <p><b>Faktor persekutuan</b> adalah faktor yang dimiliki dua bilangan sekaligus. <b>FPB</b> adalah faktor persekutuan yang paling besar.<span class="en">A <b>common factor</b> belongs to both numbers. The <b>HCF</b> is the biggest common factor.</span></p>
+   <p><b>Cara 1, daftar faktor</b><span class="en"><b>Method 1, list the factors</b></span></p>
+   <p class="m">Faktor 12: 1, 2, 3, 4, <b>6</b>, 12<br>Faktor 18: 1, 2, 3, <b>6</b>, 9, 18<br>FPB(12, 18) = 6</p>
+   <p><b>Cara 2, faktorisasi prima:</b> ambil faktor prima yang <b>sama</b>, pilih pangkat <b>terkecil</b>, lalu kalikan.<span class="en"><b>Method 2, prime factorisation:</b> take the <b>shared</b> primes, choose the <b>lowest</b> power, then multiply.</span></p>
+   <div class="key"><p style="margin:0" class="m">12 = 2² × 3<br>18 = 2 × 3²<br>FPB = 2 × 3 = 6<span class="en">FPB means sharing into the largest number of equal groups.</span></p></div>
+  </div>
+  <div class="tool">
+   <div class="ctrl"><label for="bA">Apel<span class="en">Apples</span></label><input id="bA" type="number" min="2" max="40" value="12" inputmode="numeric"><label for="bB">Jeruk<span class="en">Oranges</span></label><input id="bB" type="number" min="2" max="40" value="18" inputmode="numeric"></div>
+   <div class="ctrl"><span>Banyak kantong<span class="en">Number of bags</span></span><div class="chips" id="bK"></div></div>
+   <div class="bags" id="bags"></div>
+   <p class="note" id="bNote"></p>
+  </div>
+ </div>
+ <h3>Contoh soal<span class="en">Worked examples</span></h3>
+ <div class="two">
+  <div class="eg"><h4>Contoh 1<span class="en">Example 1</span></h4>
+   <p>Tentukan FPB dari 18 dan 30 dengan daftar faktor.<span class="en">Find the HCF of 18 and 30 by listing factors.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">Faktor 18: 1, 2, 3, <b>6</b>, 9, 18</p><p class="m">Faktor 30: 1, 2, 3, 5, <b>6</b>, 10, 15, 30</p>
+    <p>Faktor persekutuan: 1, 2, 3, 6. Yang terbesar 6, jadi <b>FPB = 6</b>.<span class="en">Common factors: 1, 2, 3, 6. The greatest is 6, so HCF = 6.</span></p></details></div>
+  <div class="eg"><h4>Contoh 2<span class="en">Example 2</span></h4>
+   <p>Tentukan FPB dari 40 dan 56 dengan faktorisasi prima.<span class="en">Find the HCF of 40 and 56 using prime factorisation.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">40 = 2³ × 5</p><p class="m">56 = 2³ × 7</p>
+    <p>Faktor prima yang sama hanya 2, dengan pangkat terkecil 2³. Angka 5 dan 7 tidak ikut.<span class="en">The only shared prime is 2, lowest power 2³. 5 and 7 are left out.</span></p>
+    <p class="m">FPB = 2³ = <b>8</b></p></details></div>
+ </div>
+ <div class="practice" data-sec="1"></div>
+</div></section>
+
+<!-- ============ 2 KPK ============ -->
+<section class="band chap" id="kpk"><div class="wrap">
+ <div class="kicker">Sub-topik 2<span class="en">Sub-topic 2</span></div>
+ <h2>KPK: Kelipatan Persekutuan Terkecil<span class="en">LCM: Lowest Common Multiple</span></h2>
+ <div class="two">
+  <div class="th">
+   <p><b>Kelipatan</b> adalah hasil kali sebuah bilangan dengan 1, 2, 3, … Kelipatan 4: 4, 8, 12, 16, …<span class="en">A <b>multiple</b> is a number times 1, 2, 3, … Multiples of 4: 4, 8, 12, 16, …</span></p>
+   <p><b>KPK</b> adalah kelipatan persekutuan yang paling kecil, yaitu tempat pertama dua katak mendarat bersama.<span class="en">The <b>LCM</b> is the smallest common multiple: the first spot where two frogs land together.</span></p>
+   <p><b>Cara 1, daftar kelipatan</b><span class="en"><b>Method 1, list the multiples</b></span></p>
+   <p class="m">Kelipatan 4: 4, 8, <b>12</b>, 16<br>Kelipatan 6: 6, <b>12</b>, 18<br>KPK(4, 6) = 12</p>
+   <p><b>Cara 2, faktorisasi prima:</b> ambil <b>semua</b> faktor prima, pilih pangkat <b>terbesar</b>, lalu kalikan.<span class="en"><b>Method 2, prime factorisation:</b> take <b>every</b> prime, choose the <b>highest</b> power, then multiply.</span></p>
+   <div class="key"><p style="margin:0" class="m">4 = 2²<br>6 = 2 × 3<br>KPK = 2² × 3 = 12<br><span style="font-weight:400">Hati-hati: KPK belum tentu hasil kali kedua bilangan (4 × 6 = 24).</span><span class="en">Careful: the LCM is not always the product of the two numbers.</span></p></div>
+  </div>
+  <div class="tool">
+   <div class="ctrl"><span>Katak kuning<span class="en">Yellow frog</span></span><div class="chips" id="hpA"></div></div>
+   <div class="ctrl"><span>Katak merah<span class="en">Red frog</span></span><div class="chips" id="hpB"></div></div>
+   <div class="fig"><svg id="hop" role="img" aria-label="Garis bilangan lompatan"></svg></div>
+   <p class="note" id="hopNote"></p>
+  </div>
+ </div>
+ <h3>Contoh soal<span class="en">Worked examples</span></h3>
+ <div class="two">
+  <div class="eg"><h4>Contoh 1<span class="en">Example 1</span></h4>
+   <p>Tentukan KPK dari 4 dan 10 dengan daftar kelipatan.<span class="en">Find the LCM of 4 and 10 by listing multiples.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">Kelipatan 4: 4, 8, 12, 16, <b>20</b>, 24</p><p class="m">Kelipatan 10: 10, <b>20</b>, 30</p>
+    <p>Bilangan sama yang pertama adalah 20, jadi <b>KPK = 20</b>.<span class="en">The first shared number is 20, so LCM = 20.</span></p></details></div>
+  <div class="eg"><h4>Contoh 2<span class="en">Example 2</span></h4>
+   <p>Tentukan KPK dari 12 dan 20 dengan faktorisasi prima.<span class="en">Find the LCM of 12 and 20 using prime factorisation.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">12 = 2² × 3</p><p class="m">20 = 2² × 5</p>
+    <p>Ambil semua faktor prima dengan pangkat terbesar: 2², 3, 5.<span class="en">Take every prime with its highest power: 2², 3, 5.</span></p>
+    <p class="m">KPK = 2² × 3 × 5 = <b>60</b></p></details></div>
+ </div>
+ <div class="practice" data-sec="2"></div>
+</div></section>
+
+<!-- ============ 3 TABEL ============ -->
+<section class="band chap" id="tabel"><div class="wrap">
+ <div class="kicker">Sub-topik 3<span class="en">Sub-topic 3</span></div>
+ <h2>Cara tabel, diagram Venn, dan hubungan FPB–KPK<span class="en">The division table, Venn diagrams and how HCF and LCM are linked</span></h2>
+ <div class="two">
+  <div class="th">
+   <p><b>Cara tabel (pembagian bersusun)</b> cocok untuk 2 atau 3 bilangan sekaligus.<span class="en">The <b>division table</b> works well for 2 or 3 numbers at once.</span></p>
+   <ol class="steps">
+    <li>Tulis bilangan-bilangannya dalam satu baris.<span class="en">Write the numbers in one row.</span></li>
+    <li>Bagi dengan bilangan prima terkecil yang bisa membagi. Bilangan yang tidak habis dibagi diturunkan saja.<span class="en">Divide by the smallest prime that works. Numbers that don't divide are copied down.</span></li>
+    <li>Ulangi sampai semua menjadi 1.<span class="en">Repeat until everything is 1.</span></li>
+   </ol>
+   <div class="key"><p style="margin:0"><b>FPB</b> = kalikan pembagi yang membagi <b>semua</b> bilangan (kotak hijau).<br><b>KPK</b> = kalikan <b>semua</b> pembagi.<span class="en">HCF = multiply the divisors that divide <b>all</b> numbers (green). LCM = multiply <b>all</b> divisors.</span></p></div>
+  </div>
+  <div class="tool">
+   <div class="ctrl"><label for="lN">Bilangan (pisahkan dengan koma)<span class="en">Numbers (separate with commas)</span></label><input id="lN" value="12, 18, 24" style="width:170px" inputmode="numeric"></div>
+   <div style="overflow-x:auto"><table class="lad" id="lad"></table></div>
+   <p class="note m" id="lNote"></p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:22px">
+  <div class="th">
+   <h3 style="margin-top:0">Diagram Venn faktor prima<span class="en">Prime-factor Venn diagram</span></h3>
+   <p>Tulis faktor prima yang sama di irisan, sisanya di bagian masing-masing.<span class="en">Put shared primes in the overlap, the rest in each number's own part.</span></p>
+   <p><b>FPB</b> = hasil kali angka di irisan. <b>KPK</b> = hasil kali semua angka.<span class="en">HCF = product of the overlap. LCM = product of everything.</span></p>
+   <div class="key"><p style="margin:0">Untuk <b>dua</b> bilangan: <b>FPB × KPK = a × b</b>. Contoh: 6 × 36 = 12 × 18 = 216.<span class="en">For <b>two</b> numbers: HCF × LCM = a × b. Example: 6 × 36 = 12 × 18 = 216.</span></p></div>
+  </div>
+  <div class="tool">
+   <div class="ctrl"><label for="vA">A</label><input id="vA" type="number" min="2" max="999" value="12" inputmode="numeric"><label for="vB">B</label><input id="vB" type="number" min="2" max="999" value="18" inputmode="numeric"></div>
+   <div class="fig"><svg id="venn" role="img" aria-label="Diagram Venn faktor prima"></svg></div>
+   <p class="note m" id="vNote"></p>
+  </div>
+ </div>
+ <h3>Contoh soal<span class="en">Worked examples</span></h3>
+ <div class="two">
+  <div class="eg"><h4>Contoh 1<span class="en">Example 1</span></h4>
+   <p>Dengan cara tabel, tentukan FPB dan KPK dari 12, 18, dan 24.<span class="en">Using the division table, find the HCF and LCM of 12, 18 and 24.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">2 | 12, 18, 24 → 6, 9, 12 (semua ✓)</p><p class="m">2 | 6, 9, 12 → 3, 9, 6</p><p class="m">2 | 3, 9, 6 → 3, 9, 3</p><p class="m">3 | 3, 9, 3 → 1, 3, 1 (semua ✓)</p><p class="m">3 | 1, 3, 1 → 1, 1, 1</p>
+    <p class="m">FPB = 2 × 3 = <b>6</b></p><p class="m">KPK = 2 × 2 × 2 × 3 × 3 = <b>72</b></p></details></div>
+  <div class="eg"><h4>Contoh 2<span class="en">Example 2</span></h4>
+   <p>FPB dari 8 dan 20 adalah 4. Tentukan KPK-nya tanpa mendaftar kelipatan.<span class="en">The HCF of 8 and 20 is 4. Find the LCM without listing multiples.</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p>Gunakan FPB × KPK = a × b.<span class="en">Use HCF × LCM = a × b.</span></p>
+    <p class="m">4 × KPK = 8 × 20 = 160</p><p class="m">KPK = 160 : 4 = <b>40</b></p></details></div>
+ </div>
+ <div class="practice" data-sec="3"></div>
+</div></section>
+
+<!-- ============ 4 CERITA FPB ============ -->
+<section class="band chap" id="cerita-fpb"><div class="wrap">
+ <div class="kicker">Sub-topik 4<span class="en">Sub-topic 4</span></div>
+ <h2>Soal cerita FPB: membagi dan memotong<span class="en">HCF word problems: sharing and cutting</span></h2>
+ <div class="two">
+  <div class="th">
+   <p>Pakai FPB jika benda-benda <b>dibagi</b> atau <b>dipotong</b> menjadi bagian yang sama, dan bagiannya dibuat <b>sebanyak</b> atau <b>sebesar</b> mungkin.<span class="en">Use the HCF when things are <b>shared</b> or <b>cut</b> into equal parts, as <b>many</b> or as <b>large</b> as possible.</span></p>
+   <ol class="steps">
+    <li>Cari kata kunci: dibagi sama banyak, sebanyak mungkin, sepanjang mungkin, terbesar.<span class="en">Find the keywords: shared equally, as many as possible, as long as possible, largest.</span></li>
+    <li>Hitung FPB dari semua bilangan.<span class="en">Work out the HCF of all the numbers.</span></li>
+    <li>Baca lagi pertanyaannya. Isi tiap bagian = bilangan : FPB. Banyak potongan = panjang : FPB.<span class="en">Reread the question. Contents of each part = number : HCF. Number of pieces = length : HCF.</span></li>
+   </ol>
+  </div>
+  <div class="tool">
+   <svg viewBox="0 0 520 240" role="img" aria-label="Pita 48 cm dan 72 cm dipotong sama panjang 24 cm" style="color:inherit">
+    <text x="10" y="36" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="currentColor">48 cm</text><rect x="80" y="18" width="128" height="26" rx="6" fill="#ff8a73"/><rect x="212" y="18" width="128" height="26" rx="6" fill="#ff8a73"/>
+    <text x="10" y="96" font-family="Nunito,sans-serif" font-size="16" font-weight="800" fill="currentColor">72 cm</text><rect x="80" y="78" width="128" height="26" rx="6" fill="#f5b700"/><rect x="212" y="78" width="128" height="26" rx="6" fill="#f5b700"/><rect x="344" y="78" width="128" height="26" rx="6" fill="#f5b700"/>
+    <g stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" opacity=".6"><line x1="210" y1="8" x2="210" y2="114"/><line x1="342" y1="66" x2="342" y2="114"/></g>
+    <text x="144" y="138" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="17" fill="currentColor">24 cm</text><text x="276" y="138" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="17" fill="currentColor">24 cm</text><text x="408" y="138" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="17" fill="currentColor">24 cm</text>
+    <text x="10" y="186" font-family="Nunito,sans-serif" font-size="17" fill="currentColor">FPB(48, 72) = 24 → potongan terpanjang 24 cm</text>
+    <text x="10" y="216" font-family="Nunito,sans-serif" font-size="17" fill="currentColor">48 : 24 = 2 potong, 72 : 24 = 3 potong → total 5</text>
+   </svg>
+  </div>
+ </div>
+ <h3>Contoh soal<span class="en">Worked examples</span></h3>
+ <div class="two">
+  <div class="eg"><h4>Contoh 1<span class="en">Example 1</span></h4>
+   <p>Ibu punya 48 apel dan 36 jeruk. Buah dimasukkan ke kantong sebanyak mungkin dengan isi sama. Berapa kantong, dan apa isi tiap kantong?<span class="en">Mum has 48 apples and 36 oranges, put into as many identical bags as possible. How many bags, and what is in each?</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">48 = 2⁴ × 3, 36 = 2² × 3² → FPB = 2² × 3 = 12 kantong</p>
+    <p class="m">Apel: 48 : 12 = 4, jeruk: 36 : 12 = 3</p>
+    <p>Ada <b>12 kantong</b>, masing-masing <b>4 apel dan 3 jeruk</b>.<span class="en">12 bags, each with 4 apples and 3 oranges.</span></p></details></div>
+  <div class="eg"><h4>Contoh 2<span class="en">Example 2</span></h4>
+   <p>Kawat 64 cm dan 80 cm dipotong sama panjang, sepanjang mungkin, tanpa sisa. Berapa panjang tiap potongan dan berapa potongan seluruhnya?<span class="en">Wires of 64 cm and 80 cm are cut into equal pieces, as long as possible. How long is each piece and how many pieces are there?</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">64 = 2⁶, 80 = 2⁴ × 5 → FPB = 2⁴ = 16 cm</p>
+    <p class="m">64 : 16 = 4, 80 : 16 = 5 → 4 + 5 = 9 potong</p>
+    <p>Setiap potongan <b>16 cm</b>, ada <b>9 potong</b>.<span class="en">Each piece is 16 cm; there are 9 pieces.</span></p></details></div>
+ </div>
+ <div class="practice" data-sec="4"></div>
+</div></section>
+
+<!-- ============ 5 CERITA KPK ============ -->
+<section class="band chap" id="cerita-kpk"><div class="wrap">
+ <div class="kicker">Sub-topik 5<span class="en">Sub-topic 5</span></div>
+ <h2>Soal cerita KPK: kapan bersama lagi?<span class="en">LCM word problems: when together again?</span></h2>
+ <div class="two">
+  <div class="th">
+   <p>Pakai KPK jika kejadian berulang dengan jarak berbeda dan kita mencari kapan terjadi <b>bersama lagi</b>, atau jumlah <b>sama</b> yang <b>sesedikit</b> mungkin.<span class="en">Use the LCM when events repeat at different intervals and we want when they happen <b>together again</b>, or the <b>smallest equal</b> amount.</span></p>
+   <ol class="steps">
+    <li>Hitung KPK dari selang waktunya.<span class="en">Find the LCM of the intervals.</span></li>
+    <li>Tambahkan KPK ke waktu awal: jam, tanggal, atau hari.<span class="en">Add the LCM to the starting time: clock time, date or day.</span></li>
+    <li>Untuk nama hari, bagi dengan 7 dan lihat sisanya.<span class="en">For days of the week, divide by 7 and use the remainder.</span></li>
+   </ol>
+   <div class="key"><p style="margin:0">Contoh: KPK = 12 hari, mulai Senin. 12 = 7 + 5 → Senin + 5 hari = <b>Sabtu</b>.<span class="en">Example: LCM = 12 days from Monday. 12 = 7 + 5 → Monday + 5 days = Saturday.</span></p></div>
+  </div>
+  <div class="tool">
+   <div class="ctrl"><span>Ani setiap<span class="en">Ani every</span></span><div class="chips" id="cA"></div></div>
+   <div class="ctrl"><span>Budi setiap<span class="en">Budi every</span></span><div class="chips" id="cB"></div></div>
+   <div class="ctrl"><label for="cS">Mulai hari<span class="en">Start day</span></label><select id="cS" style="width:130px"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select></div>
+   <div class="cal" id="cal"></div>
+   <p class="note" id="cNote"></p>
+  </div>
+ </div>
+ <h3>Contoh soal<span class="en">Worked examples</span></h3>
+ <div class="two">
+  <div class="eg"><h4>Contoh 1<span class="en">Example 1</span></h4>
+   <p>Ali ke kolam renang setiap 6 hari dan Bima setiap 8 hari. Mereka bertemu di kolam pada 3 Mei. Kapan mereka bertemu lagi?<span class="en">Ali goes swimming every 6 days and Bima every 8 days. They meet at the pool on 3 May. When do they meet again?</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">6 = 2 × 3, 8 = 2³ → KPK = 2³ × 3 = 24 hari</p>
+    <p class="m">3 Mei + 24 hari = 27 Mei</p>
+    <p>Mereka bertemu lagi pada <b>27 Mei</b>.<span class="en">They meet again on 27 May.</span></p></details></div>
+  <div class="eg"><h4>Contoh 2<span class="en">Example 2</span></h4>
+   <p>Bus kuning berangkat setiap 15 menit dan bus hijau setiap 20 menit. Keduanya berangkat bersama pukul 06.00. Pukul berapa keduanya berangkat bersama lagi?<span class="en">The yellow bus leaves every 15 minutes and the green bus every 20 minutes. They leave together at 06.00. When do they next leave together?</span></p>
+   <details><summary>Lihat penyelesaian<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary>
+    <p class="m">15 = 3 × 5, 20 = 2² × 5 → KPK = 2² × 3 × 5 = 60 menit</p>
+    <p class="m">06.00 + 60 menit = 07.00</p>
+    <p>Keduanya berangkat bersama lagi pukul <b>07.00</b>.<span class="en">They next leave together at 07.00.</span></p></details></div>
+ </div>
+ <div class="practice" data-sec="5"></div>
+</div></section>
+
+<style>
+.practice{margin-top:30px;background:var(--mint);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.ph{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ph h3{margin:0}
+.sc{font-family:Fredoka,Nunito,sans-serif;font-size:20px;font-weight:600}
+.meter{height:10px;background:var(--card);border-radius:99px;overflow:hidden;width:180px}
+.meter i{display:block;height:100%;width:0;background:var(--both);transition:width .3s}
+.qs{display:grid;gap:12px}
+.q{background:var(--card);border-radius:16px;padding:14px clamp(14px,2.2vw,20px);border-left:6px solid var(--line)}
+.q.right{border-left-color:var(--grn)}.q.wrong{border-left-color:var(--red)}
+.qh{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:800;color:var(--soft)}
+.num{font-family:Fredoka,Nunito,sans-serif;font-size:21px;color:light-dark(#0f5c4d,#6fd6b6);min-width:32px}
+.tag{border:1.5px solid var(--line);border-radius:99px;padding:1px 9px}
+.tt{background:var(--sunb);border-radius:99px;padding:1px 9px;color:var(--ink)}
+.qt{margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;accent-color:#0f5c4d;flex:none}
+.opt.good{border-color:var(--grn);background:light-dark(#e3f6ea,#123323)}.opt.bad{border-color:var(--red);background:var(--coralb)}
+table.kt{border-collapse:collapse;width:100%}
+.kt td,.kt th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:middle}
+.kt td+td,.kt th+th{width:74px;text-align:center}
+.kt label{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.kt input{width:20px;height:20px;accent-color:#0f5c4d}
+.kt tr.good td:first-child{color:var(--grn)}.kt tr.bad td:first-child{color:var(--red)}
+.isr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.isr input{width:170px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg);color:var(--ink)}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.fb{font-weight:800}.ok{color:var(--grn)}.no{color:var(--red)}
+.q details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.sol p{margin:.25em 0}
+.sol .ans{font-weight:800;color:var(--grn)}
+.more{margin-top:12px;text-align:center}
+.foot{font-size:14px;color:var(--soft);padding:26px max(5vw,16px);text-align:center}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<p class="foot">Math Tutoring by Deni · FPB dan KPK</p>
+
+<script>
+{
+const DATA = [{"sec": 1, "t": "pg", "q": ["Faktor persekutuan dari 12 dan 20 adalah …", "The common factors of 12 and 20 are …"], "a": 2, "s": ["Faktor 12: <b>1, 2<\/b>, 3, <b>4<\/b>, 6, 12", "Faktor 20: <b>1, 2, 4<\/b>, 5, 10, 20", ["Yang sama: 1, 2, 4. (Jangan lupa angka 1.)", "Shared: 1, 2, 4. (Don't forget 1.)"]], "l": 1, "o": ["4, 60", "1, 2, 3, 4", "1, 2, 4", "2, 4"], "id": 1}, {"sec": 1, "t": "pg", "q": ["FPB dari 15 dan 25 adalah …", "The HCF of 15 and 25 is …"], "a": 3, "s": ["Faktor 15: 1, 3, <b>5<\/b>, 15", "Faktor 25: 1, <b>5<\/b>, 25", "FPB = 5", ["75 adalah KPK, bukan FPB.", "75 is the LCM, not the HCF."]], "l": 1, "o": ["3", "15", "75", "5"], "id": 2}, {"sec": 1, "t": "is", "q": ["FPB dari 28 dan 42 adalah …", "The HCF of 28 and 42 is …"], "a": 14, "s": ["28 = 2² × 7", "42 = 2 × 3 × 7", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2 × 7 = <b>14<\/b>"], "l": 1, "id": 3}, {"sec": 1, "t": "is", "q": ["Dengan faktorisasi prima, FPB dari 54 dan 72 adalah …", "Using prime factorisation, the HCF of 54 and 72 is …"], "a": 18, "s": ["54 = 2 × 3³", "72 = 2³ × 3²", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2 × 3² = <b>18<\/b>"], "l": 2, "id": 4}, {"sec": 1, "t": "pg", "q": ["FPB dari 2² × 3 × 5 dan 2 × 3² × 5 adalah …", "The HCF of 2² × 3 × 5 and 2 × 3² × 5 is …"], "a": 1, "s": [["Semua faktor prima (2, 3, 5) ada di kedua bilangan.", "All primes (2, 3, 5) are in both numbers."], ["Pangkat terkecil: 2, 3, 5.", "Lowest powers: 2, 3, 5."], "FPB = 2 × 3 × 5 = 30", ["“2² × 3² × 5” adalah KPK.", "“2² × 3² × 5” is the LCM."]], "l": 2, "o": ["2 × 3", "2 × 3 × 5", "2³ × 3³ × 5²", "2² × 3² × 5"], "id": 5}, {"sec": 1, "t": "pg", "q": ["Pasangan bilangan yang FPB-nya 1 adalah …", "Which pair of numbers has HCF 1?"], "a": 3, "s": ["FPB(9, 12) = 3", "FPB(8, 15) = 1 ✓ (8 = 2³, 15 = 3 × 5, tidak ada prima yang sama)", "FPB(10, 25) = 5", "FPB(14, 21) = 7"], "l": 2, "o": ["9 dan 12", "14 dan 21", "10 dan 25", "8 dan 15"], "id": 6}, {"sec": 1, "t": "is", "q": ["FPB dari 17 dan 51 adalah …", "The HCF of 17 and 51 is …"], "a": 17, "s": ["51 = 17 × 3", ["17 adalah faktor dari 51, jadi FPB = 17.", "17 is a factor of 51, so the HCF is 17."]], "l": 1, "id": 7}, {"sec": 1, "t": "kt", "q": ["Tentukan Benar atau Salah.", "Decide True or False."], "a": [true, true, false, true], "s": ["1. FPB(20, 30) = 10 → Benar", "2. Benar, FPB membagi habis kedua bilangan", "3. FPB(6, 9) = 3 (18 adalah KPK) → Salah", "4. FPB(a, a) = a → Benar"], "l": 1, "o": [["FPB dari 20 dan 30 adalah 10.", "The HCF of 20 and 30 is 10."], ["FPB selalu membagi habis kedua bilangan.", "The HCF always divides both numbers exactly."], ["FPB dari 6 dan 9 adalah 18.", "The HCF of 6 and 9 is 18."], ["FPB sebuah bilangan dengan dirinya sendiri adalah bilangan itu.", "The HCF of a number with itself is that number."]], "c": ["Benar", "Salah"], "id": 8}, {"sec": 1, "t": "mc", "q": ["Pilih <b>semua<\/b> bilangan yang FPB-nya dengan 24 adalah <b>8<\/b>.", "Select <b>all<\/b> numbers whose HCF with 24 is <b>8<\/b>."], "a": [true, false, true, false, true], "s": ["FPB(16, 24) = 8 ✓", "FPB(20, 24) = 4 ✗", "FPB(40, 24) = 8 ✓", "FPB(48, 24) = 24 ✗", "FPB(56, 24) = 8 ✓"], "l": 2, "o": ["16", "20", "40", "48", "56"], "id": 9}, {"sec": 1, "t": "is", "q": ["FPB dari 36, 48, dan 60 adalah …", "The HCF of 36, 48 and 60 is …"], "a": 12, "s": ["36 = 2² × 3²", "48 = 2⁴ × 3", "60 = 2² × 3 × 5", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2² × 3 = <b>12<\/b>"], "l": 2, "id": 10}, {"sec": 1, "t": "pg", "q": ["FPB dari 35 dan 36 adalah …", "The HCF of 35 and 36 is …"], "a": 1, "s": ["35 = 5 × 7, 36 = 2² × 3²", ["Tidak ada faktor prima yang sama, jadi FPB = 1. Dua bilangan berurutan selalu ber-FPB 1.", "No shared prime, so HCF = 1. Two consecutive numbers always have HCF 1."]], "l": 2, "o": ["35", "1", "5", "7"], "id": 11}, {"sec": 1, "t": "is", "q": ["Bilangan terbesar yang dapat membagi habis 45 dan 75 adalah …", "The largest number that divides both 45 and 75 exactly is …"], "a": 15, "s": [["“Terbesar yang membagi habis keduanya” = FPB.", "“Largest number dividing both” = HCF."], "45 = 3² × 5", "75 = 3 × 5²", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 × 5 = <b>15<\/b>"], "l": 1, "id": 12}, {"sec": 1, "t": "pg", "q": ["Bilangan terbesar yang dapat membagi habis 84 dan 120 adalah …", "The largest number that divides both 84 and 120 exactly is …"], "a": 0, "s": ["84 = 2² × 3 × 7", "120 = 2³ × 3 × 5", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2² × 3 = <b>12<\/b>"], "l": 1, "o": ["12", "24", "6", "420"], "id": 13}, {"sec": 1, "t": "is", "q": ["A = 2³ × 3 × 7 dan B = 2² × 3² × 7. FPB dari A dan B adalah …", "A = 2³ × 3 × 7 and B = 2² × 3² × 7. The HCF of A and B is …"], "a": 84, "s": [["Pangkat terkecil: 2², 3, 7.", "Lowest powers: 2², 3, 7."], "FPB = 2² × 3 × 7 = 4 × 21 = 84"], "l": 2, "id": 14}, {"sec": 1, "t": "pg", "q": ["Budi berkata, “FPB dari 18 dan 27 adalah 3.” Pendapat Budi …", "Budi says, “The HCF of 18 and 27 is 3.” Budi is …"], "a": 3, "s": ["Faktor 18: 1, 2, 3, 6, <b>9<\/b>, 18", "Faktor 27: 1, 3, <b>9<\/b>, 27", ["3 memang faktor persekutuan, tetapi bukan yang terbesar. FPB = 9.", "3 is a common factor, but not the greatest. HCF = 9."]], "l": 2, "o": [["salah, FPB-nya 54", "wrong, the HCF is 54"], ["salah, FPB-nya 6", "wrong, the HCF is 6"], ["benar", "right"], ["salah, FPB-nya 9", "wrong, the HCF is 9"]], "id": 15}, {"sec": 1, "t": "is", "q": ["FPB dari 126 dan 210 adalah …", "The HCF of 126 and 210 is …"], "a": 42, "s": ["126 = 2 × 3² × 7", "210 = 2 × 3 × 5 × 7", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2 × 3 × 7 = <b>42<\/b>"], "l": 2, "id": 16}, {"sec": 1, "t": "mc", "q": ["Bilangan A terletak antara 10 dan 20, dan FPB(A, 30) = 6. Pilih <b>semua<\/b> nilai A yang mungkin.", "A is between 10 and 20, and HCF(A, 30) = 6. Select <b>all<\/b> possible values of A."], "a": [true, false, false, true], "s": ["FPB(12, 30) = 6 ✓", "FPB(15, 30) = 15 ✗", "FPB(16, 30) = 2 ✗", "FPB(18, 30) = 6 ✓"], "l": 2, "o": ["12", "15", "16", "18"], "id": 17}, {"sec": 1, "t": "pg", "q": ["Dengan membagi pembilang dan penyebut dengan FPB-nya, 42/56 menjadi …", "Dividing the numerator and denominator by their HCF, 42/56 becomes …"], "a": 1, "s": ["FPB(42, 56) = 14", "42 : 14 = 3, 56 : 14 = 4", "42/56 = 3/4"], "l": 1, "o": ["7/8", "3/4", "6/8", "21/28"], "id": 18}, {"sec": 1, "t": "pg", "q": ["FPB dari 18, 30, dan 45 adalah …", "The HCF of 18, 30 and 45 is …"], "a": 0, "s": ["18 = 2 × 3²", "30 = 2 × 3 × 5", "45 = 3² × 5", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 = <b>3<\/b>", ["2 tidak ada di 45, dan 5 tidak ada di 18.", "2 is not in 45, and 5 is not in 18."]], "l": 2, "o": ["3", "15", "6", "9"], "id": 19}, {"sec": 1, "t": "is", "q": ["FPB dari n dan 20 adalah 20, dan n terletak antara 50 dan 70. Nilai n adalah …", "The HCF of n and 20 is 20, and n is between 50 and 70. What is n?"], "a": 60, "s": [["FPB = 20 berarti 20 membagi habis n, jadi n kelipatan 20.", "HCF = 20 means 20 divides n, so n is a multiple of 20."], "Kelipatan 20: 20, 40, <b>60<\/b>, 80", ["Yang antara 50 dan 70: 60.", "Between 50 and 70: 60."]], "l": 2, "id": 20}, {"sec": 2, "t": "pg", "q": ["Kelipatan persekutuan 3 dan 4 yang kurang dari 30 adalah …", "The common multiples of 3 and 4 less than 30 are …"], "a": 2, "s": ["Kelipatan 3: 3, 6, 9, <b>12<\/b>, 15, 18, 21, <b>24<\/b>, 27", "Kelipatan 4: 4, 8, <b>12<\/b>, 16, 20, <b>24<\/b>, 28", ["36 lebih dari 30.", "36 is more than 30."]], "l": 1, "o": ["12, 24, dan 36", "12", "12 dan 24", "7, 14, 21, 28"], "id": 21}, {"sec": 2, "t": "pg", "q": ["KPK dari 6 dan 9 adalah …", "The LCM of 6 and 9 is …"], "a": 1, "s": ["Kelipatan 6: 6, 12, <b>18<\/b>, 24", "Kelipatan 9: 9, <b>18<\/b>, 27", ["54 = 6 × 9 juga kelipatan persekutuan, tetapi bukan yang terkecil.", "54 = 6 × 9 is common too, but not the smallest."]], "l": 1, "o": ["36", "18", "54", "3"], "id": 22}, {"sec": 2, "t": "is", "q": ["KPK dari 10 dan 15 adalah …", "The LCM of 10 and 15 is …"], "a": 30, "s": ["Kelipatan 15: 15, <b>30<\/b>, 45", ["30 juga kelipatan 10, jadi KPK = 30.", "30 is also a multiple of 10, so LCM = 30."]], "l": 1, "id": 23}, {"sec": 2, "t": "is", "q": ["KPK dari 14 dan 21 adalah …", "The LCM of 14 and 21 is …"], "a": 42, "s": ["14 = 2 × 7", "21 = 3 × 7", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2 × 3 × 7 = <b>42<\/b>"], "l": 1, "id": 24}, {"sec": 2, "t": "is", "q": ["Dengan faktorisasi prima, KPK dari 16 dan 24 adalah …", "Using prime factorisation, the LCM of 16 and 24 is …"], "a": 48, "s": ["16 = 2⁴", "24 = 2³ × 3", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2⁴ × 3 = <b>48<\/b>"], "l": 1, "id": 25}, {"sec": 2, "t": "pg", "q": ["KPK dari 2² × 5 dan 2 × 3 × 5 adalah …", "The LCM of 2² × 5 and 2 × 3 × 5 is …"], "a": 0, "s": [["Ambil 2 dengan pangkat terbesar (2²), lalu 3 dan 5.", "Take 2 with the highest power (2²), then 3 and 5."], "KPK = 2² × 3 × 5 = 60", ["“2 × 5” adalah FPB.", "“2 × 5” is the HCF."]], "l": 2, "o": ["2² × 3 × 5", "2 × 5", "2³ × 3 × 5²", "2 × 3 × 5"], "id": 26}, {"sec": 2, "t": "pg", "q": ["KPK dari 9 dan 10 adalah …", "The LCM of 9 and 10 is …"], "a": 1, "s": ["9 = 3², 10 = 2 × 5", ["Tidak ada faktor prima yang sama, jadi KPK = 9 × 10 = 90.", "No shared prime, so LCM = 9 × 10 = 90."]], "l": 1, "o": ["19", "90", "1", "45"], "id": 27}, {"sec": 2, "t": "pg", "q": ["KPK dari 7 dan 28 adalah …", "The LCM of 7 and 28 is …"], "a": 2, "s": [["28 = 7 × 4, jadi 28 sudah kelipatan 7.", "28 = 7 × 4, so 28 is already a multiple of 7."], "KPK = 28"], "l": 1, "o": ["56", "7", "28", "196"], "id": 28}, {"sec": 2, "t": "is", "q": ["KPK dari 4, 6, dan 9 adalah …", "The LCM of 4, 6 and 9 is …"], "a": 36, "s": ["4 = 2²", "6 = 2 × 3", "9 = 3²", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2² × 3² = <b>36<\/b>"], "l": 2, "id": 29}, {"sec": 2, "t": "kt", "q": ["Tentukan Benar atau Salah.", "Decide True or False."], "a": [true, true, false, true], "s": ["1. KPK(2, 3) = 6 → Benar", "2. Benar", "3. KPK(6, 8) = 24 → Salah", "4. Dua prima berbeda tidak punya faktor sama → KPK = hasil kali → Benar"], "l": 1, "o": [["KPK dari 2 dan 3 adalah 6.", "The LCM of 2 and 3 is 6."], ["KPK selalu kelipatan dari setiap bilangannya.", "The LCM is always a multiple of each number."], ["KPK dari 6 dan 8 adalah 48.", "The LCM of 6 and 8 is 48."], ["KPK dua bilangan prima yang berbeda sama dengan hasil kalinya.", "The LCM of two different primes equals their product."]], "c": ["Benar", "Salah"], "id": 30}, {"sec": 2, "t": "mc", "q": ["Pilih <b>semua<\/b> kelipatan persekutuan 4 dan 10.", "Select <b>all<\/b> common multiples of 4 and 10."], "a": [true, false, true, false, true], "s": ["KPK(4, 10) = 20, jadi kelipatan persekutuannya kelipatan 20.", "20 ✓, 40 ✓, 80 ✓", "30 dan 50 bukan kelipatan 4 ✗"], "l": 2, "o": ["20", "30", "40", "50", "80"], "id": 31}, {"sec": 2, "t": "is", "q": ["Kelipatan persekutuan <b>ke-3<\/b> dari 6 dan 8 adalah …", "The <b>3rd<\/b> common multiple of 6 and 8 is …"], "a": 72, "s": ["KPK(6, 8) = 24", ["Kelipatan persekutuan: 24, 48, 72, …", "Common multiples: 24, 48, 72, …"], "Ke-3: 24 × 3 = 72"], "l": 2, "id": 32}, {"sec": 2, "t": "pg", "q": ["Bilangan terkecil yang habis dibagi 6, 10, dan 15 adalah …", "The smallest number divisible by 6, 10 and 15 is …"], "a": 0, "s": ["6 = 2 × 3", "10 = 2 × 5", "15 = 3 × 5", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2 × 3 × 5 = <b>30<\/b>"], "l": 1, "o": ["30", "60", "90", "900"], "id": 33}, {"sec": 2, "t": "is", "q": ["KPK dari 2³ × 3 dan 2 × 3² × 7 adalah …", "The LCM of 2³ × 3 and 2 × 3² × 7 is …"], "a": 504, "s": ["KPK = 2³ × 3² × 7", "= 8 × 9 × 7 = 72 × 7 = 504"], "l": 2, "id": 34}, {"sec": 2, "t": "pg", "q": ["Sinta menghitung KPK dari 12 dan 18 dengan mengalikan: 12 × 18 = 216. Hasil yang benar adalah …", "Sinta finds the LCM of 12 and 18 by multiplying: 12 × 18 = 216. The correct answer is …"], "a": 2, "s": [["Mengalikan hanya benar jika tidak ada faktor yang sama.", "Multiplying only works when there is no shared factor."], "12 = 2² × 3", "18 = 2 × 3²", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2² × 3² = <b>36<\/b>"], "l": 2, "o": ["6", "216", "36", "72"], "id": 35}, {"sec": 2, "t": "is", "q": ["KPK dari 25 dan 40 adalah …", "The LCM of 25 and 40 is …"], "a": 200, "s": ["25 = 5²", "40 = 2³ × 5", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2³ × 5² = <b>200<\/b>"], "l": 1, "id": 36}, {"sec": 2, "t": "mc", "q": ["Pilih <b>semua<\/b> bilangan n yang membuat KPK(n, 8) = 24.", "Select <b>all<\/b> numbers n for which LCM(n, 8) = 24."], "a": [true, true, false, true, false], "s": ["KPK(3, 8) = 24 ✓", "KPK(6, 8) = 24 ✓", "KPK(9, 8) = 72 ✗", "KPK(12, 8) = 24 ✓", "KPK(16, 8) = 16 ✗"], "l": 2, "o": ["3", "6", "9", "12", "16"], "id": 37}, {"sec": 2, "t": "is", "q": ["Kelipatan persekutuan 5 dan 6 yang paling dekat dengan 100 adalah …", "The common multiple of 5 and 6 that is closest to 100 is …"], "a": 90, "s": ["KPK(5, 6) = 30 → 30, 60, 90, 120", ["Jarak ke 100: 90 → 10, 120 → 20. Yang terdekat 90.", "Distance to 100: 90 → 10, 120 → 20. Closest is 90."]], "l": 2, "id": 38}, {"sec": 2, "t": "pg", "q": ["Bilangan tiga angka terkecil yang habis dibagi 4 dan 6 adalah …", "The smallest three-digit number divisible by 4 and 6 is …"], "a": 1, "s": ["KPK(4, 6) = 12", "12 × 8 = 96 (dua angka), 12 × 9 = 108 ✓", ["100 dan 102 tidak habis dibagi 12.", "100 and 102 are not divisible by 12."]], "l": 2, "o": ["102", "108", "100", "120"], "id": 39}, {"sec": 2, "t": "is", "q": ["KPK dari 12, 15, dan 20 adalah …", "The LCM of 12, 15 and 20 is …"], "a": 60, "s": ["12 = 2² × 3", "15 = 3 × 5", "20 = 2² × 5", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2² × 3 × 5 = <b>60<\/b>"], "l": 2, "id": 40}, {"sec": 3, "t": "pg", "q": ["Pada tabel pembagian 12 dan 18: baris 2 → 6, 9; baris 3 → 2, 3; baris 2 → 1, 3; baris 3 → 1, 1. Pembagi yang membagi <b>keduanya<\/b> adalah 2 dan 3. FPB-nya …", "In the division table for 12 and 18: row 2 → 6, 9; row 3 → 2, 3; row 2 → 1, 3; row 3 → 1, 1. The divisors that divide <b>both<\/b> are 2 and 3. The HCF is …"], "a": 0, "s": [["FPB = hasil kali pembagi yang membagi semua bilangan.", "HCF = product of divisors that divide every number."], "FPB = 2 × 3 = 6", ["KPK = hasil kali semua pembagi: 2 × 3 × 2 × 3 = 36.", "LCM = product of all divisors: 2 × 3 × 2 × 3 = 36."]], "l": 1, "o": ["6", "36", "12", "5"], "id": 41}, {"sec": 3, "t": "is", "q": ["Dengan tabel pembagian, KPK dari 20 dan 30 adalah …", "Using the division table, the LCM of 20 and 30 is …"], "a": 60, "s": ["2 | 20, 30 → 10, 15 (keduanya)", "2 | 10, 15 → 5, 15", "3 | 5, 15 → 5, 5", "5 | 5, 5 → 1, 1 (keduanya)", "KPK = 2 × 2 × 3 × 5 = 60", "FPB = 2 × 5 = 10"], "l": 1, "id": 42}, {"sec": 3, "t": "is", "q": ["FPB dari 24, 36, dan 60 adalah …", "The HCF of 24, 36 and 60 is …"], "a": 12, "s": ["24 = 2³ × 3", "36 = 2² × 3²", "60 = 2² × 3 × 5", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2² × 3 = <b>12<\/b>"], "l": 2, "id": 43}, {"sec": 3, "t": "is", "q": ["KPK dari 8, 12, dan 18 adalah …", "The LCM of 8, 12 and 18 is …"], "a": 72, "s": ["8 = 2³", "12 = 2² × 3", "18 = 2 × 3²", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2³ × 3² = <b>72<\/b>"], "l": 2, "id": 44}, {"sec": 3, "t": "pg", "q": ["Diagram Venn faktor prima: hanya di A ada <b>2<\/b>; di irisan ada <b>2 dan 3<\/b>; hanya di B ada <b>5<\/b>. Bilangan A dan B adalah …", "Prime-factor Venn diagram: only in A is <b>2<\/b>; in the overlap are <b>2 and 3<\/b>; only in B is <b>5<\/b>. A and B are …"], "a": 2, "s": ["A = 2 × (2 × 3) = 12", "B = (2 × 3) × 5 = 30", ["Bilangan A memuat angka di bagian A dan irisan.", "A is made of the numbers in its own part and the overlap."]], "l": 2, "o": ["12 dan 15", "6 dan 30", "12 dan 30", "2 dan 5"], "id": 45}, {"sec": 3, "t": "pg", "q": ["Dari diagram Venn yang sama (A: 2 | irisan: 2, 3 | B: 5), KPK dari A dan B adalah …", "From the same Venn diagram (A: 2 | overlap: 2, 3 | B: 5), the LCM of A and B is …"], "a": 3, "s": [["KPK = hasil kali semua angka di diagram.", "LCM = product of all numbers in the diagram."], "2 × 2 × 3 × 5 = 60", ["FPB = 2 × 3 = 6 (irisan).", "HCF = 2 × 3 = 6 (overlap)."]], "l": 2, "o": ["6", "360", "30", "60"], "id": 46}, {"sec": 3, "t": "is", "q": ["Hitung FPB(8, 12) × KPK(8, 12).", "Work out HCF(8, 12) × LCM(8, 12)."], "a": 96, "s": ["FPB = 4, KPK = 24", "4 × 24 = 96", ["Perhatikan: 8 × 12 juga 96! Untuk dua bilangan, FPB × KPK = hasil kali kedua bilangan.", "Notice: 8 × 12 is also 96! For two numbers, HCF × LCM = their product."]], "l": 1, "id": 47}, {"sec": 3, "t": "is", "q": ["Hasil kali dua bilangan adalah 384 dan FPB-nya 8. KPK kedua bilangan itu adalah …", "Two numbers multiply to 384 and their HCF is 8. Their LCM is …"], "a": 48, "s": ["FPB × KPK = hasil kali", "8 × KPK = 384", "KPK = 384 : 8 = 48"], "l": 2, "id": 48}, {"sec": 3, "t": "is", "q": ["FPB dua bilangan adalah 6 dan KPK-nya 72. Salah satu bilangan 18. Bilangan yang lain adalah …", "Two numbers have HCF 6 and LCM 72. One is 18. The other is …"], "a": 24, "s": ["6 × 72 = 432", "432 : 18 = 24", "Cek: FPB(18, 24) = 6, KPK(18, 24) = 72 ✓"], "l": 2, "id": 49}, {"sec": 3, "t": "kt", "q": ["Tentukan Benar atau Salah.", "Decide True or False."], "a": [true, true, false, true], "s": ["1. FPB membagi a, KPK kelipatan a → FPB ≤ KPK → Benar", "2. Contoh FPB(5, 20) = 5 → Benar", "3. Hanya berlaku untuk 2 bilangan. Contoh 2, 4, 8: FPB 2 × KPK 8 = 16, tetapi 2 × 4 × 8 = 64 → Salah", "4. Contoh FPB(4, 9) = 1 → KPK = 36 = 4 × 9 → Benar"], "l": 2, "o": [["FPB tidak pernah lebih besar daripada KPK.", "The HCF is never bigger than the LCM."], ["Jika a membagi habis b, maka FPB(a, b) = a.", "If a divides b, then HCF(a, b) = a."], ["FPB × KPK tiga bilangan sama dengan hasil kali ketiganya.", "HCF × LCM of three numbers equals their product."], ["Jika FPB(a, b) = 1, maka KPK(a, b) = a × b.", "If HCF(a, b) = 1, then LCM(a, b) = a × b."]], "c": ["Benar", "Salah"], "id": 50}, {"sec": 3, "t": "mc", "q": ["Pilih <b>semua<\/b> pasangan yang FPB-nya 4 <b>dan<\/b> KPK-nya 24.", "Select <b>all<\/b> pairs with HCF 4 <b>and<\/b> LCM 24."], "a": [true, true, false, false, false], "s": ["(8, 12): FPB 4, KPK 24 ✓", "(4, 24): FPB 4, KPK 24 ✓", "(6, 16): FPB 2, KPK 48 ✗", "(12, 24): FPB 12, KPK 24 ✗", "(2, 48): FPB 2, KPK 48 ✗"], "l": 2, "o": ["8 dan 12", "4 dan 24", "6 dan 16", "12 dan 24", "2 dan 48"], "id": 51}, {"sec": 3, "t": "pg", "q": ["Pada tabel pembagian 12, 18, 30, baris pertama dibagi 2 menjadi 6, 9, 15. Mengapa 2 dihitung untuk FPB?", "In the division table for 12, 18, 30, the first row is divided by 2 to give 6, 9, 15. Why does 2 count for the HCF?"], "a": 3, "s": [["Pembagi dihitung untuk FPB hanya jika membagi habis <b>semua<\/b> bilangan di baris itu.", "A divisor counts for the HCF only if it divides <b>all<\/b> numbers in that row."], "12 : 2 = 6, 18 : 2 = 9, 30 : 2 = 15 ✓", ["Lanjut: 3 | 6, 9, 15 → 2, 3, 5 (semua) → FPB = 2 × 3 = 6.", "Next: 3 | 6, 9, 15 → 2, 3, 5 (all) → HCF = 2 × 3 = 6."]], "l": 2, "o": [["Karena hasilnya ganjil", "Because the results are odd"], ["Karena 2 bilangan prima terkecil", "Because 2 is the smallest prime"], ["Karena 2 membagi habis salah satu bilangan", "Because 2 divides one of the numbers"], ["Karena 2 membagi habis ketiga bilangan", "Because 2 divides all three numbers"]], "id": 52}, {"sec": 3, "t": "is", "q": ["FPB dari 48 dan 80 adalah 16. KPK dari 48 dan 80 adalah …", "The HCF of 48 and 80 is 16. The LCM of 48 and 80 is …"], "a": 240, "s": ["KPK = 48 × 80 : FPB", "= 3.840 : 16 = 240", ["Atau: 48 = 2⁴ × 3, 80 = 2⁴ × 5 → KPK = 2⁴ × 3 × 5 = 240.", "Or: 48 = 2⁴ × 3, 80 = 2⁴ × 5 → LCM = 2⁴ × 3 × 5 = 240."]], "l": 2, "id": 53}, {"sec": 3, "t": "is", "q": ["Selisih KPK dan FPB dari 9 dan 15 adalah …", "The difference between the LCM and HCF of 9 and 15 is …"], "a": 42, "s": ["FPB(9, 15) = 3", "KPK(9, 15) = 45", "45 − 3 = 42"], "l": 1, "id": 54}, {"sec": 3, "t": "is", "q": ["Jumlah FPB dan KPK dari 6 dan 8 adalah …", "The sum of the HCF and LCM of 6 and 8 is …"], "a": 26, "s": ["FPB(6, 8) = 2", "KPK(6, 8) = 24", "2 + 24 = 26"], "l": 1, "id": 55}, {"sec": 3, "t": "is", "q": ["FPB dari A dan 36 adalah 12, dan KPK-nya 72. Bilangan A adalah …", "The HCF of A and 36 is 12, and their LCM is 72. A is …"], "a": 24, "s": ["A × 36 = 12 × 72 = 864", "A = 864 : 36 = 24", "Cek: FPB(24, 36) = 12, KPK(24, 36) = 72 ✓"], "l": 2, "id": 56}, {"sec": 3, "t": "pg", "q": ["KPK dari 18, 45, dan 60 dalam bentuk faktorisasi prima adalah …", "The LCM of 18, 45 and 60 in prime-factor form is …"], "a": 0, "s": ["18 = 2 × 3², 45 = 3² × 5, 60 = 2² × 3 × 5", "KPK = 2² × 3² × 5 = 180"], "l": 2, "o": ["2² × 3² × 5", "2 × 3 × 5", "3 × 5", "2³ × 3⁴ × 5²"], "id": 57}, {"sec": 3, "t": "is", "q": ["FPB dari 150 dan 225 adalah …", "The HCF of 150 and 225 is …"], "a": 75, "s": ["150 = 2 × 3 × 5²", "225 = 3² × 5²", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 × 5² = <b>75<\/b>"], "l": 2, "id": 58}, {"sec": 3, "t": "pg", "q": ["Pernyataan yang benar untuk bilangan 7 dan 13 adalah …", "Which statement is true for 7 and 13?"], "a": 2, "s": [["7 dan 13 sama-sama prima dan berbeda.", "7 and 13 are different primes."], "FPB = 1, KPK = 7 × 13 = 91"], "l": 1, "o": [["FPB = 91 dan KPK = 1", "HCF = 91 and LCM = 1"], ["FPB = 7 dan KPK = 13", "HCF = 7 and LCM = 13"], ["FPB = 1 dan KPK = 91", "HCF = 1 and LCM = 91"], ["FPB = 1 dan KPK = 20", "HCF = 1 and LCM = 20"]], "id": 59}, {"sec": 3, "t": "is", "q": ["FPB dari 84, 126, dan 210 adalah …", "The HCF of 84, 126 and 210 is …"], "a": 42, "s": ["84 = 2² × 3 × 7", "126 = 2 × 3² × 7", "210 = 2 × 3 × 5 × 7", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2 × 3 × 7 = <b>42<\/b>"], "l": 2, "id": 60}, {"sec": 4, "t": "is", "q": ["Bu Rina punya 18 buku tulis dan 24 pensil. Semuanya dibagikan sama banyak kepada siswa, sebanyak mungkin siswa. Banyak siswa yang mendapat bagian adalah …", "Mrs Rina has 18 notebooks and 24 pencils, shared equally among as many pupils as possible. How many pupils get a share?"], "a": 6, "s": [["“Dibagi sama banyak, sebanyak mungkin” → FPB.", "“Shared equally, as many as possible” → HCF."], "18 = 2 × 3²", "24 = 2³ × 3", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2 × 3 = <b>6<\/b>"], "l": 1, "u": ["siswa", "pupils"], "id": 61}, {"sec": 4, "t": "pg", "q": ["Dari soal yang sama (18 buku, 24 pensil, 6 siswa), setiap siswa mendapat …", "From the same problem (18 notebooks, 24 pencils, 6 pupils), each pupil gets …"], "a": 0, "s": ["18 : 6 = 3 buku", "24 : 6 = 4 pensil"], "l": 1, "o": [["3 buku dan 4 pensil", "3 notebooks and 4 pencils"], ["6 buku dan 6 pensil", "6 notebooks and 6 pencils"], ["2 buku dan 3 pensil", "2 notebooks and 3 pencils"], ["4 buku dan 3 pensil", "4 notebooks and 3 pencils"]], "id": 62}, {"sec": 4, "t": "is", "q": ["Tiga gulung kain panjangnya 45 m, 60 m, dan 75 m dipotong sama panjang, sepanjang mungkin, tanpa sisa. Panjang setiap potongan adalah …", "Three rolls of cloth of 45 m, 60 m and 75 m are cut into equal lengths, as long as possible, with nothing left. How long is each piece?"], "a": 15, "s": ["45 = 3² × 5", "60 = 2² × 3 × 5", "75 = 3 × 5²", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 × 5 = <b>15<\/b>"], "l": 2, "u": "m", "id": 63}, {"sec": 4, "t": "is", "q": ["Dari kain 45 m, 60 m, dan 75 m yang dipotong 15 m, banyak potongan seluruhnya adalah …", "From the 45 m, 60 m and 75 m rolls cut into 15 m pieces, how many pieces are there altogether?"], "a": 12, "s": ["45 : 15 = 3, 60 : 15 = 4, 75 : 15 = 5", "3 + 4 + 5 = 12 potong"], "l": 1, "u": ["potong", "pieces"], "id": 64}, {"sec": 4, "t": "is", "q": ["Halaman sekolah berukuran 24 m × 40 m dibagi menjadi petak persegi sama besar, sebesar mungkin. Banyak petak yang terbentuk adalah …", "A school yard of 24 m × 40 m is divided into equal squares, as large as possible. How many squares are there?"], "a": 15, "s": ["Sisi petak = FPB(24, 40) = 8 m", "24 : 8 = 3, 40 : 8 = 5", "3 × 5 = 15 petak"], "l": 2, "u": ["petak", "squares"], "id": 65}, {"sec": 4, "t": "is", "q": ["Ada 64 siswa putra dan 48 siswa putri. Mereka dibagi ke regu-regu dengan banyak putra sama dan banyak putri sama di setiap regu, sebanyak mungkin regu. Banyak regu adalah …", "There are 64 boys and 48 girls, put into teams with the same number of boys and of girls in each team, as many teams as possible. How many teams?"], "a": 16, "s": ["64 = 2⁶", "48 = 2⁴ × 3", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2⁴ = <b>16<\/b>"], "l": 1, "u": ["regu", "teams"], "id": 66}, {"sec": 4, "t": "pg", "q": ["Dari soal 64 putra dan 48 putri dalam 16 regu, setiap regu berisi …", "From 64 boys and 48 girls in 16 teams, each team has …"], "a": 2, "s": ["64 : 16 = 4 putra", "48 : 16 = 3 putri"], "l": 1, "o": [["3 putra dan 4 putri", "3 boys and 4 girls"], ["8 putra dan 6 putri", "8 boys and 6 girls"], ["4 putra dan 3 putri", "4 boys and 3 girls"], ["16 putra dan 16 putri", "16 boys and 16 girls"]], "id": 67}, {"sec": 4, "t": "is", "q": ["Toko kue punya 84 kue lapis, 105 bolu, dan 126 donat. Kue dimasukkan ke kotak sebanyak mungkin dengan isi sama. Banyak kue di setiap kotak adalah …", "A bakery has 84 layer cakes, 105 sponge cakes and 126 doughnuts, packed into as many identical boxes as possible. How many cakes are in each box?"], "a": 15, "s": ["84 = 2² × 3 × 7", "105 = 3 × 5 × 7", "126 = 2 × 3² × 7", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 × 7 = <b>21<\/b>", "84 : 21 = 4, 105 : 21 = 5, 126 : 21 = 6", "4 + 5 + 6 = 15 kue"], "l": 2, "u": ["kue", "cakes"], "id": 68}, {"sec": 4, "t": "is", "q": ["Di sekeliling kebun 72 m × 54 m akan ditanam pohon dengan jarak sama, sejauh mungkin, dan ada pohon di setiap sudut. Banyak pohon yang diperlukan adalah …", "Trees are planted around a 72 m × 54 m garden, equally spaced as far apart as possible, with one at each corner. How many trees are needed?"], "a": 14, "s": ["Jarak = FPB(72, 54) = 18 m", "Keliling = 2 × (72 + 54) = 252 m", "252 : 18 = 14 pohon"], "l": 2, "u": ["pohon", "trees"], "id": 69}, {"sec": 4, "t": "pg", "q": ["Ada 30 kartu merah dan 42 kartu biru. Bisakah kartu dibagi sama rata ke 4 kelompok (setiap kelompok mendapat merah dan biru sama banyak)?", "There are 30 red and 42 blue cards. Can they be shared equally among 4 groups (each group gets the same reds and the same blues)?"], "a": 2, "s": ["30 : 4 = 7 sisa 2 ✗", ["Banyak kelompok harus faktor persekutuan 30 dan 42: 1, 2, 3, 6.", "The number of groups must be a common factor of 30 and 42: 1, 2, 3, 6."], ["Catatan: 72 : 4 = 18 habis, tetapi merah dan biru harus terbagi rata masing-masing.", "Note: 72 : 4 = 18 works, but reds and blues must each be shared equally."]], "l": 2, "o": [["Ya, setiap kelompok mendapat 18 kartu", "Yes, each group gets 18 cards"], ["Tidak, karena 72 tidak habis dibagi 4", "No, because 72 is not divisible by 4"], ["Tidak, karena 4 bukan faktor 30 dan 42", "No, because 4 is not a factor of 30 and 42"], ["Ya, karena 4 kurang dari FPB", "Yes, because 4 is less than the HCF"]], "id": 70}, {"sec": 4, "t": "is", "q": ["Tiga papan panjangnya 120 cm, 150 cm, dan 180 cm dipotong sama panjang, sepanjang mungkin. Banyak potongan seluruhnya adalah …", "Three planks of 120 cm, 150 cm and 180 cm are cut into equal lengths, as long as possible. How many pieces altogether?"], "a": 15, "s": ["FPB(120, 150, 180) = 30 cm", "120 : 30 = 4, 150 : 30 = 5, 180 : 30 = 6", "4 + 5 + 6 = 15 potong"], "l": 2, "u": ["potong", "pieces"], "id": 71}, {"sec": 4, "t": "is", "q": ["40 kg beras, 24 kg gula, dan 16 liter minyak dibuat paket sembako sebanyak mungkin dengan isi sama. Berat beras di setiap paket adalah …", "40 kg rice, 24 kg sugar and 16 litres of oil are made into as many identical food parcels as possible. How much rice is in each parcel?"], "a": 5, "s": ["FPB(40, 24, 16) = 8 paket", "Beras: 40 : 8 = 5 kg", "Gula: 24 : 8 = 3 kg, minyak: 16 : 8 = 2 liter"], "l": 2, "u": "kg", "id": 72}, {"sec": 4, "t": "pg", "q": ["Lantai berukuran 480 cm × 360 cm akan ditutup ubin persegi sebesar mungkin tanpa dipotong. Ukuran sisi ubin adalah …", "A floor of 480 cm × 360 cm is covered with the largest possible square tiles without cutting. The side of each tile is …"], "a": 3, "s": ["480 = 2⁵ × 3 × 5", "360 = 2³ × 3² × 5", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 2³ × 3 × 5 = <b>120<\/b>", ["Banyak ubin: 4 × 3 = 12.", "Number of tiles: 4 × 3 = 12."]], "l": 1, "o": ["1.440 cm", "240 cm", "60 cm", "120 cm"], "id": 73}, {"sec": 4, "t": "is", "q": ["Pak Guru membagikan 45 kelereng dan 75 kartu kepada beberapa anak. Setiap anak mendapat kelereng sama banyak dan kartu sama banyak, tanpa sisa. Paling banyak, berapa anak yang mendapat bagian?", "The teacher shares 45 marbles and 75 cards among some children, each getting the same marbles and the same cards, with none left. At most, how many children?"], "a": 15, "s": ["45 = 3² × 5", "75 = 3 × 5²", ["Ambil faktor prima yang <b>sama<\/b>, pangkat <b>terkecil<\/b>.", "Take the <b>shared<\/b> primes, <b>lowest<\/b> power."], "FPB = 3 × 5 = <b>15<\/b>", ["Setiap anak: 3 kelereng dan 5 kartu.", "Each child: 3 marbles and 5 cards."]], "l": 1, "u": ["anak", "children"], "id": 74}, {"sec": 4, "t": "mc", "q": ["24 apel dan 36 jeruk dimasukkan ke kantong, setiap kantong berisi apel sama banyak dan jeruk sama banyak, tanpa sisa. Pilih <b>semua<\/b> banyak kantong yang mungkin.", "24 apples and 36 oranges go into bags, each with the same apples and the same oranges, none left. Select <b>all<\/b> possible numbers of bags."], "a": [true, false, true, false, true], "s": [["Banyak kantong harus faktor persekutuan 24 dan 36: 1, 2, 3, 4, 6, 12.", "The number of bags must be a common factor of 24 and 36: 1, 2, 3, 4, 6, 12."], "4 ✓, 6 ✓, 12 ✓", "5 ✗ (24 : 5 bersisa), 8 ✗ (36 : 8 bersisa)"], "l": 2, "o": ["4", "5", "6", "8", "12"], "id": 75}, {"sec": 4, "t": "is", "q": ["56 mawar, 70 melati, dan 42 anggrek dirangkai ke vas sebanyak mungkin dengan isi sama. Banyak anggrek di setiap vas adalah …", "56 roses, 70 jasmines and 42 orchids are arranged in as many identical vases as possible. How many orchids are in each vase?"], "a": 3, "s": ["FPB(56, 70, 42) = 14 vas", "Anggrek: 42 : 14 = 3", "Mawar 4, melati 5"], "l": 2, "u": ["anggrek", "orchids"], "id": 76}, {"sec": 4, "t": "pg", "q": ["Ani membagikan 48 permen dan 60 cokelat kepada teman-temannya. Setiap teman mendapat 4 permen dan 5 cokelat. Banyak teman Ani adalah …", "Ani shares 48 sweets and 60 chocolates among her friends. Each friend gets 4 sweets and 5 chocolates. How many friends?"], "a": 1, "s": ["48 : 4 = 12", "60 : 5 = 12", ["Hasilnya sama, 12 teman. Ini juga FPB(48, 60).", "Both give 12 friends. This is also HCF(48, 60)."]], "l": 1, "o": ["20", "12", "9", "108"], "id": 77}, {"sec": 4, "t": "is", "q": ["Kertas berukuran 36 cm × 60 cm dipotong menjadi persegi sama besar, sebesar mungkin, tanpa sisa. Banyak persegi yang didapat adalah …", "A sheet of paper 36 cm × 60 cm is cut into equal squares, as large as possible, with nothing left. How many squares?"], "a": 15, "s": ["Sisi = FPB(36, 60) = 12 cm", "36 : 12 = 3, 60 : 12 = 5", "3 × 5 = 15 persegi"], "l": 2, "u": ["persegi", "squares"], "id": 78}, {"sec": 4, "t": "is", "q": ["Sebuah kelas dibagi menjadi 6 kelompok, sebanyak mungkin. Setiap kelompok berisi 3 siswa laki-laki dan 2 siswa perempuan. Banyak siswa di kelas itu adalah …", "A class is split into 6 groups (as many as possible). Each group has 3 boys and 2 girls. How many pupils are in the class?"], "a": 30, "s": ["Laki-laki: 6 × 3 = 18", "Perempuan: 6 × 2 = 12", "18 + 12 = 30 siswa", "Cek: FPB(18, 12) = 6 ✓"], "l": 2, "u": ["siswa", "pupils"], "id": 79}, {"sec": 4, "t": "kt", "q": ["30 pensil dan 50 penghapus dibagi ke anak sebanyak mungkin, dengan bagian sama. Tentukan Benar atau Salah.", "30 pencils and 50 erasers are shared equally among as many children as possible. Decide True or False."], "a": [true, true, false, false], "s": ["FPB(30, 50) = 10 → 1. Benar", "30 : 10 = 3, 50 : 10 = 5 → 2. Benar", "30 : 15 = 2, tetapi 50 : 15 bersisa → 3. Salah", "FPB = 10, bukan 5 → 4. Salah"], "l": 2, "o": [["Paling banyak ada 10 anak.", "There are at most 10 children."], ["Setiap anak mendapat 3 pensil dan 5 penghapus.", "Each child gets 3 pencils and 5 erasers."], ["Barang bisa dibagi rata ke 15 anak.", "They can be shared equally among 15 children."], ["FPB dari 30 dan 50 adalah 5.", "The HCF of 30 and 50 is 5."]], "c": ["Benar", "Salah"], "id": 80}, {"sec": 5, "t": "is", "q": ["Lampu A menyala setiap 9 detik dan lampu B setiap 12 detik. Keduanya menyala bersama sekarang. Keduanya menyala bersama lagi setelah …", "Light A flashes every 9 seconds and light B every 12 seconds. They flash together now. They flash together again after …"], "a": 36, "s": [["“Bersama lagi” → KPK.", "“Together again” → LCM."], "9 = 3²", "12 = 2² × 3", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2² × 3² = <b>36<\/b>"], "l": 1, "u": ["detik", "seconds"], "id": 81}, {"sec": 5, "t": "pg", "q": ["Rina ke perpustakaan setiap 5 hari dan Sinta setiap 6 hari. Mereka bertemu di perpustakaan pada 2 Agustus. Mereka bertemu lagi pada …", "Rina visits the library every 5 days and Sinta every 6 days. They meet there on 2 August. They will meet again on …"], "a": 3, "s": ["KPK(5, 6) = 30 hari", ["Agustus punya 31 hari: 2 Agustus + 29 hari = 31 Agustus, +1 hari = 1 September.", "August has 31 days: 2 August + 29 days = 31 August, +1 day = 1 September."]], "l": 2, "o": ["2 September", "31 Agustus", "30 Agustus", "1 September"], "id": 82}, {"sec": 5, "t": "pg", "q": ["Bus A berangkat setiap 25 menit dan bus B setiap 40 menit. Keduanya berangkat bersama pukul 06.30. Keduanya berangkat bersama lagi pukul …", "Bus A leaves every 25 minutes and bus B every 40 minutes. They leave together at 06.30. They next leave together at …"], "a": 0, "s": ["25 = 5²", "40 = 2³ × 5", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2³ × 5² = <b>200<\/b>", "200 menit = 3 jam 20 menit", "06.30 + 3 jam 20 menit = 09.50"], "l": 2, "o": ["09.50", "08.10", "09.30", "07.35"], "id": 83}, {"sec": 5, "t": "is", "q": ["Tiga lonceng berbunyi setiap 4, 6, dan 10 menit. Ketiganya berbunyi bersama pukul 07.00. Sampai pukul 11.00, ketiganya berbunyi bersama lagi sebanyak …", "Three bells ring every 4, 6 and 10 minutes. They ring together at 07.00. Up to 11.00, how many more times do they ring together?"], "a": 4, "s": ["KPK(4, 6, 10) = 60 menit", "08.00, 09.00, 10.00, 11.00 → 4 kali"], "l": 2, "u": ["kali", "times"], "id": 84}, {"sec": 5, "t": "pg", "q": ["Toni latihan bola setiap 4 hari dan Udin setiap 5 hari. Mereka latihan bersama hari Rabu. Mereka latihan bersama lagi hari …", "Toni trains every 4 days and Udin every 5 days. They train together on Wednesday. They next train together on …"], "a": 0, "s": ["KPK(4, 5) = 20 hari", ["20 hari = 2 minggu + 6 hari.", "20 days = 2 weeks + 6 days."], "Rabu + 6 hari = Selasa"], "l": 2, "o": [["Selasa", "Tuesday"], ["Rabu", "Wednesday"], ["Senin", "Monday"], ["Kamis", "Thursday"]], "id": 85}, {"sec": 5, "t": "is", "q": ["Kue dijual per kotak isi 6 dan piring kertas per pak isi 9. Panitia ingin kue dan piring sama banyak, sesedikit mungkin. Banyak kotak kue yang dibeli adalah …", "Cakes come in boxes of 6 and paper plates in packs of 9. The committee wants equal numbers of cakes and plates, as few as possible. How many boxes of cakes?"], "a": 3, "s": ["KPK(6, 9) = 18", "18 : 6 = 3 kotak kue", "18 : 9 = 2 pak piring"], "l": 1, "u": ["kotak", "boxes"], "id": 86}, {"sec": 5, "t": "is", "q": ["Batu bata berukuran 20 cm × 15 cm disusun (tidak diputar) membentuk persegi terkecil. Panjang sisi persegi itu adalah …", "Bricks of 20 cm × 15 cm are laid (not rotated) to make the smallest square. What is the side of the square?"], "a": 60, "s": [["Sisi harus kelipatan 20 dan 15 → KPK.", "The side must be a multiple of 20 and 15 → LCM."], "20 = 2² × 5", "15 = 3 × 5", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2² × 3 × 5 = <b>60<\/b>", ["Banyak bata: 3 × 4 = 12.", "Number of bricks: 3 × 4 = 12."]], "l": 2, "u": "cm", "id": 87}, {"sec": 5, "t": "is", "q": ["Tiga pelari mengelilingi lintasan dalam 6, 8, dan 12 menit. Mereka mulai bersama dari garis start. Saat pertama kali bertemu lagi di garis start, pelari kedua (8 menit) sudah berlari …", "Three runners take 6, 8 and 12 minutes per lap. They start together. When they first meet again at the start line, how many laps has the second runner (8 minutes) run?"], "a": 3, "s": ["KPK(6, 8, 12) = 24 menit", "24 : 8 = 3 putaran"], "l": 2, "u": ["putaran", "laps"], "id": 88}, {"sec": 5, "t": "is", "q": ["Pasar malam A buka setiap 6 hari dan pasar malam B setiap 10 hari. Hari ini keduanya buka. Dalam 90 hari ke depan, keduanya buka bersama lagi sebanyak …", "Night market A opens every 6 days and B every 10 days. Both open today. In the next 90 days, how many more times do they open together?"], "a": 3, "s": ["KPK(6, 10) = 30 hari", "Hari ke-30, 60, 90 → 3 kali"], "l": 2, "u": ["kali", "times"], "id": 89}, {"sec": 5, "t": "is", "q": ["Kelereng Dodi jika dibagi 3, 4, atau 5 selalu bersisa 2. Banyak kelereng paling sedikit (lebih dari 2) adalah …", "Dodi's marbles, when shared into 3s, 4s or 5s, always leave 2. What is the smallest possible number (more than 2)?"], "a": 62, "s": ["KPK(3, 4, 5) = 60", ["Ditambah sisa 2: 60 + 2 = 62.", "Add the remainder 2: 60 + 2 = 62."], "Cek: 62 : 3 = 20 sisa 2, 62 : 4 = 15 sisa 2, 62 : 5 = 12 sisa 2 ✓"], "l": 2, "u": ["kelereng", "marbles"], "id": 90}, {"sec": 5, "t": "pg", "q": ["Alarm A berbunyi setiap 50 menit dan alarm B setiap 75 menit. Keduanya berbunyi bersama pukul 07.15. Keduanya berbunyi bersama lagi pukul …", "Alarm A rings every 50 minutes and alarm B every 75 minutes. They ring together at 07.15. They next ring together at …"], "a": 0, "s": ["50 = 2 × 5²", "75 = 3 × 5²", ["Ambil <b>semua<\/b> faktor prima, pangkat <b>terbesar<\/b>.", "Take <b>every<\/b> prime, <b>highest<\/b> power."], "KPK = 2 × 3 × 5² = <b>150<\/b>", "150 menit = 2 jam 30 menit", "07.15 + 2 jam 30 menit = 09.45"], "l": 2, "o": ["09.45", "08.30", "10.15", "09.15"], "id": 91}, {"sec": 5, "t": "is", "q": ["Roda gigi A punya 12 gigi dan roda gigi B punya 18 gigi, saling berkait. Agar kedua roda kembali ke posisi awal bersamaan, roda A harus berputar paling sedikit …", "Gear A has 12 teeth and gear B has 18 teeth, meshed together. For both to return to their starting positions together, gear A must turn at least …"], "a": 3, "s": [["Banyak gigi yang lewat harus kelipatan 12 dan 18.", "The teeth passing must be a multiple of 12 and 18."], "KPK(12, 18) = 36 gigi", "A: 36 : 12 = 3 putaran, B: 36 : 18 = 2 putaran"], "l": 2, "u": ["putaran", "turns"], "id": 92}, {"sec": 5, "t": "pg", "q": ["Kereta A tiba di kota setiap 12 hari dan kereta B setiap 15 hari. Keduanya tiba bersama pada 10 Januari 2027. Keduanya tiba bersama lagi pada …", "Train A arrives every 12 days and train B every 15 days. They arrive together on 10 January 2027. They next arrive together on …"], "a": 0, "s": ["KPK(12, 15) = 60 hari", ["10 Jan → 31 Jan: 21 hari; Februari 2027: 28 hari → total 49.", "10 Jan → 31 Jan: 21 days; February 2027: 28 days → 49 in total."], "60 − 49 = 11 → 11 Maret 2027"], "l": 2, "o": ["11 Maret 2027", "12 Maret 2027", "10 Maret 2027", "9 Februari 2027"], "id": 93}, {"sec": 5, "t": "is", "q": ["Gelas dijual per dus isi 24 dan sedotan per bungkus isi 36. Panitia ingin gelas dan sedotan sama banyak, sesedikit mungkin. Banyak dus gelas yang dibeli adalah …", "Cups come in boxes of 24 and straws in packs of 36. The committee wants equal numbers, as few as possible. How many boxes of cups?"], "a": 3, "s": ["KPK(24, 36) = 72", "72 : 24 = 3 dus", "72 : 36 = 2 bungkus sedotan"], "l": 1, "u": ["dus", "boxes"], "id": 94}, {"sec": 5, "t": "mc", "q": ["Pilih <b>semua<\/b> soal yang diselesaikan dengan <b>KPK<\/b>.", "Select <b>all<\/b> problems that are solved with the <b>LCM<\/b>."], "a": [true, false, true, true, false], "s": ["1. bertemu lagi → KPK ✓", "2. potongan terpanjang → FPB", "3. jumlah sama, sesedikit mungkin → KPK ✓", "4. persegi terkecil dari ubin → KPK ✓", "5. kelompok sebanyak mungkin → FPB"], "l": 2, "o": [["Dua teman piket setiap 3 dan 7 hari. Kapan piket bersama lagi?", "Two friends are on duty every 3 and 7 days. When together again?"], ["Pita 40 cm dan 60 cm dipotong sepanjang mungkin.", "Ribbons of 40 cm and 60 cm cut as long as possible."], ["Sendok per 12, garpu per 10. Beli jumlah sama, sesedikit mungkin.", "Spoons in 12s, forks in 10s. Buy equal numbers, as few as possible."], ["Ubin 4 cm × 6 cm disusun menjadi persegi terkecil.", "4 cm × 6 cm tiles make the smallest square."], ["36 putra dan 27 putri dibagi ke kelompok sebanyak mungkin.", "36 boys and 27 girls into as many groups as possible."]], "id": 95}, {"sec": 5, "t": "is", "q": ["Tanaman A disiram setiap 2 hari, B setiap 3 hari, dan C setiap 5 hari. Hari ini ketiganya disiram. Ketiganya disiram bersama lagi setelah …", "Plant A is watered every 2 days, B every 3 days and C every 5 days. All are watered today. They are watered together again after …"], "a": 30, "s": ["KPK(2, 3, 5) = 2 × 3 × 5 = 30 hari"], "l": 1, "u": ["hari", "days"], "id": 96}, {"sec": 5, "t": "pg", "q": ["Tiga sahabat berenang setiap 3, 4, dan 6 hari. Mereka berenang bersama hari Minggu. Mereka berenang bersama lagi hari …", "Three friends swim every 3, 4 and 6 days. They swim together on Sunday. They next swim together on …"], "a": 3, "s": ["KPK(3, 4, 6) = 12 hari", ["12 hari = 1 minggu + 5 hari.", "12 days = 1 week + 5 days."], "Minggu + 5 hari = Jumat"], "l": 2, "o": [["Minggu", "Sunday"], ["Sabtu", "Saturday"], ["Kamis", "Thursday"], ["Jumat", "Friday"]], "id": 97}, {"sec": 5, "t": "is", "q": ["Banyak siswa di aula antara 50 dan 70 orang. Mereka bisa dibagi ke kelompok berisi 4 atau berisi 6 tanpa sisa. Banyak siswa itu adalah …", "There are between 50 and 70 pupils in the hall. They can be split into groups of 4 or of 6 with none left. How many pupils?"], "a": 60, "s": ["KPK(4, 6) = 12", "Kelipatan 12: …, 48, <b>60<\/b>, 72", ["Yang antara 50 dan 70 hanya 60.", "The only one between 50 and 70 is 60."]], "l": 2, "u": ["siswa", "pupils"], "id": 98}, {"sec": 5, "t": "kt", "q": ["Lampu merah menyala setiap 8 detik dan lampu kuning setiap 12 detik. Keduanya menyala bersama pada detik ke-0. Tentukan Benar atau Salah.", "A red light flashes every 8 seconds and a yellow one every 12 seconds. They flash together at second 0. Decide True or False."], "a": [true, true, false, true], "s": ["KPK(8, 12) = 24 → bersama pada detik 24, 48, 72, 96, …", "1. Benar", "2. 96 = 24 × 4 → Benar", "3. 36 bukan kelipatan 24 → Salah", "4. Dalam 60 detik: 24 dan 48 → 2 kali → Benar"], "l": 2, "o": [["Keduanya menyala bersama pada detik ke-24.", "They flash together at second 24."], ["Keduanya menyala bersama pada detik ke-96.", "They flash together at second 96."], ["Keduanya menyala bersama pada detik ke-36.", "They flash together at second 36."], ["Dalam 1 menit pertama (setelah detik 0), keduanya menyala bersama 2 kali.", "In the first minute (after second 0), they flash together twice."]], "c": ["Benar", "Salah"], "id": 99}, {"sec": 5, "t": "is", "q": ["Kapal A berangkat setiap 40 menit dan kapal B setiap 60 menit, mulai bersama pukul 08.00. Sampai pukul 18.00, berapa kali keduanya berangkat bersama (termasuk pukul 08.00)?", "Ferry A leaves every 40 minutes and ferry B every 60 minutes, together at 08.00. Up to 18.00, how many times do they leave together (including 08.00)?"], "a": 6, "s": ["KPK(40, 60) = 120 menit = 2 jam", "08.00, 10.00, 12.00, 14.00, 16.00, 18.00 → 6 kali"], "l": 2, "u": ["kali", "times"], "id": 100}];
+const $ = id => document.getElementById(id);
+const tx = v => Array.isArray(v) ? `${v[0]}<span class="en">${v[1]}</span>` : String(v);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const pow = e => e > 1 ? String(e).split("").map(d => SUP[d]).join("") : "";
+function pf(n) { const r = []; for (let p = 2; n > 1; p++) while (n % p === 0) { r.push(p); n /= p; } return r; }
+function pfs(n) { const c = {}; pf(n).forEach(p => c[p] = (c[p] || 0) + 1); return Object.keys(c).map(p => p + pow(c[p])).join(" × ") || "1"; }
+
+/* modal + EN */
+const modal = $("modal");
+const closeM = () => { modal.hidden = true; store.set("fk-rules", 1); };
+$("agree").addEventListener("click", closeM);
+$("rulesBtn").addEventListener("click", () => { modal.hidden = false; $("agree").focus(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeM(); });
+$("agree").focus();
+const setEn = on => { document.body.classList.toggle("noen", !on); $("enBtn").setAttribute("aria-pressed", on); store.set("fk-en", on); };
+setEn(store.get("fk-en", true));
+$("enBtn").addEventListener("click", () => setEn(document.body.classList.contains("noen")));
+
+/* hop drawing */
+function hops(svg, a, b) {
+  const W = svg.clientWidth || 600, L = lcm(a, b), end = Math.min(L * (L <= 20 ? 2 : 1), 60);
+  const H = 210, padL = 18, padR = 18, y = H / 2 + 10, x = n => padL + n * (W - padL - padR) / end;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  const ink = getComputedStyle(document.body).color;
+  let s = `<line x1="${x(0)}" y1="${y}" x2="${x(end)}" y2="${y}" stroke="${ink}" stroke-width="2"/>`;
+  const every = end > 36 ? (W < 520 ? 10 : 5) : (W < 520 ? 2 : 1);
+  for (let n = 0; n <= end; n++) {
+    const both = n > 0 && n % a === 0 && n % b === 0;
+    s += `<line x1="${x(n)}" y1="${y - 5}" x2="${x(n)}" y2="${y + 5}" stroke="${ink}" opacity=".5"/>`;
+    if (n % every === 0 || both) s += `<text x="${x(n)}" y="${y + 26}" text-anchor="middle" font-size="${both ? 15 : 12}" font-weight="${both ? 800 : 600}" fill="${ink}" font-family="Nunito,sans-serif">${n}</text>`;
+  }
+  const arc = (f, t, up, col) => { const mx = (x(f) + x(t)) / 2, h = Math.min(56, (x(t) - x(f)) * .7) * (up ? -1 : 1); return `<path d="M${x(f)} ${y}Q${mx} ${y + h * 1.6} ${x(t)} ${y}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`; };
+  for (let n = 0; n + a <= end; n += a) s += arc(n, n + a, true, "#f5b700");
+  for (let n = 0; n + b <= end; n += b) s += arc(n, n + b, false, "#ff8a73");
+  for (let n = L; n <= end; n += L) s += `<circle cx="${x(n)}" cy="${y}" r="9" fill="#2e9b6f" stroke="#fff" stroke-width="3"/>`;
+  svg.innerHTML = s; return {L, end};
+}
+function chips(el, vals, sel, cls, onPick) {
+  el.innerHTML = vals.map(v => `<button class="chip ${cls}" type="button" aria-pressed="${v === sel}">${v}</button>`).join("");
+  el.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; [...el.children].forEach(c => c.setAttribute("aria-pressed", c === b)); onPick(+b.textContent); });
+}
+
+/* Venn (hero + section 3) */
+function venn(svg, a, b, hero) {
+  const fa = pf(a), fb = pf(b), both = [], ra = [...fb], onlyA = [];
+  fa.forEach(p => { const i = ra.indexOf(p); if (i >= 0) { both.push(p); ra.splice(i, 1); } else onlyA.push(p); });
+  const onlyB = ra, W = svg.clientWidth || 420, H = hero ? 280 : 240, r = Math.min(hero ? 118 : 105, W * .27), cx1 = W / 2 - r * .55, cx2 = W / 2 + r * .55, cy = hero ? 150 : 128;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  const ink = hero ? "#fff" : getComputedStyle(document.body).color, F = `font-family="Fredoka,Nunito,sans-serif" font-weight="600"`;
+  const col = (arr, x) => arr.map((p, i) => `<text x="${x}" y="${cy - (arr.length - 1) * 13 + i * 26 + 8}" text-anchor="middle" ${F} font-size="${hero ? 24 : 20}" fill="${ink}">${p}</text>`).join("");
+  svg.innerHTML = `<circle cx="${cx1}" cy="${cy}" r="${r}" fill="#f5b700" fill-opacity="${hero ? .5 : .35}" stroke="#f5b700" stroke-width="3"/><circle cx="${cx2}" cy="${cy}" r="${r}" fill="#ff8a73" fill-opacity="${hero ? .5 : .35}" stroke="#e8553e" stroke-width="3"/>
+   <text x="${cx1 - r * .55}" y="${cy - r - 10}" text-anchor="middle" ${F} font-size="20" fill="${ink}">${a}</text><text x="${cx2 + r * .55}" y="${cy - r - 10}" text-anchor="middle" ${F} font-size="20" fill="${ink}">${b}</text>
+   ${col(onlyA, cx1 - r * .5)}${col(both, W / 2)}${col(onlyB, cx2 + r * .5)}`;
+  return {both, all: [...onlyA, ...both, ...onlyB]};
+}
+const heroSvg = $("heroV"); const roH = new ResizeObserver(() => venn(heroSvg, 12, 18, true)); roH.observe(heroSvg);
+const vs = $("venn");
+function drawVenn() {
+  const a = Math.round(+$("vA").value), b = Math.round(+$("vB").value);
+  if (!(a >= 2 && b >= 2 && a <= 999 && b <= 999)) { $("vNote").textContent = "Masukkan bilangan 2 sampai 999."; return; }
+  const r = venn(vs, a, b, false), g = r.both.reduce((x, y) => x * y, 1), l = r.all.reduce((x, y) => x * y, 1);
+  $("vNote").innerHTML = `FPB = ${r.both.length ? r.both.join(" × ") : "1 (irisan kosong)"} = <b>${g}</b><br>KPK = ${r.all.join(" × ")} = <b>${l}</b><br>FPB × KPK = ${g} × ${l} = ${g * l} = ${a} × ${b} ✓`;
+}
+["vA", "vB"].forEach(id => $(id).addEventListener("input", drawVenn));
+const roV = new ResizeObserver(drawVenn); roV.observe(vs);
+
+/* bags (FPB) */
+let bk = 6;
+function drawBags() {
+  const a = Math.round(+$("bA").value), b = Math.round(+$("bB").value);
+  if (!(a >= 2 && b >= 2 && a <= 40 && b <= 40)) { $("bNote").textContent = "Masukkan 2 sampai 40."; return; }
+  const ok = a % bk === 0 && b % bk === 0, g = gcd(a, b);
+  const common = []; for (let k = 1; k <= Math.min(a, b); k++) if (a % k === 0 && b % k === 0) common.push(k);
+  if (ok) $("bags").innerHTML = Array.from({length: bk}, () => `<div class="bag">${'<i class="ap"></i>'.repeat(a / bk)}${'<i class="or"></i>'.repeat(b / bk)}</div>`).join("");
+  else $("bags").innerHTML = `<p class="left">${bk} kantong tidak bisa: ${a} : ${bk} sisa ${a % bk}, ${b} : ${bk} sisa ${b % bk}.<span class="en">${bk} bags don't work: there are leftovers.</span></p>`;
+  $("bNote").innerHTML = (ok ? `${bk} kantong, masing-masing <b>${a / bk} apel</b> dan <b>${b / bk} jeruk</b>. ` : "") +
+    `Banyak kantong yang bisa: ${common.join(", ")}. Paling banyak <b>${g}</b> kantong, jadi <b>FPB(${a}, ${b}) = ${g}</b>.<span class="en">Possible numbers of bags: ${common.join(", ")}. The most is ${g}, so HCF = ${g}.</span>`;
+}
+chips($("bK"), [2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 6, "", v => { bk = v; drawBags(); });
+["bA", "bB"].forEach(id => $(id).addEventListener("input", drawBags)); drawBags();
+
+/* KPK hops */
+let pA = 3, pB = 4; const hop = $("hop");
+function drawHop() {
+  const r = hops(hop, pA, pB);
+  $("hopNote").innerHTML = `Kuning mendarat di kelipatan ${pA}, merah di kelipatan ${pB}. Pertama kali bersama di <b>${r.L}</b>, jadi <b>KPK(${pA}, ${pB}) = ${r.L}</b>.<span class="en">They first land together at ${r.L}, so LCM = ${r.L}.</span>`;
+}
+chips($("hpA"), [2, 3, 4, 5, 6, 8, 9, 10, 12], 3, "a", v => { pA = v; drawHop(); });
+chips($("hpB"), [2, 3, 4, 5, 6, 8, 9, 10, 12], 4, "b", v => { pB = v; drawHop(); });
+const roK = new ResizeObserver(drawHop); roK.observe(hop);
+
+/* ladder table */
+function drawLad() {
+  const nums = $("lN").value.split(/[,;\s]+/).filter(Boolean).map(Number);
+  if (nums.length < 2 || nums.length > 3 || nums.some(n => !(n >= 2 && n <= 9999 && Number.isInteger(n)))) { $("lad").innerHTML = ""; $("lNote").textContent = "Tulis 2 atau 3 bilangan (2–9999), contoh: 12, 18, 24"; return; }
+  let cur = [...nums], rows = `<tr><td></td>${cur.map(n => `<td>${n}</td>`).join("")}</tr>`; const fp = [], kp = [];
+  for (let guard = 0; cur.some(n => n > 1) && guard < 40; guard++) {
+    let p = 2; while (!cur.some(n => n % p === 0 && n > 1)) p++;
+    const all = cur.every(n => n % p === 0); cur = cur.map(n => n % p === 0 ? n / p : n);
+    kp.push(p); if (all) fp.push(p);
+    rows += `<tr><td class="${all ? "all" : "one"}">${p}</td>${cur.map(n => `<td>${n}</td>`).join("")}</tr>`;
+  }
+  $("lad").innerHTML = rows;
+  $("lNote").innerHTML = `FPB = ${fp.length ? fp.join(" × ") : "1"} = <b>${fp.reduce((a, b) => a * b, 1)}</b><br>KPK = ${kp.join(" × ")} = <b>${kp.reduce((a, b) => a * b, 1)}</b>`;
+}
+$("lN").addEventListener("input", drawLad); drawLad();
+
+/* calendar (KPK) */
+let ca = 3, cb = 4; const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+function drawCal() {
+  const s = $("cS").selectedIndex, L = lcm(ca, cb);
+  let h = Array.from({length: 7}, (_, i) => `<b>${DAYS[(s + i) % 7].slice(0, 3)}</b>`).join("");
+  for (let d = 0; d < 35; d++) { const ia = d % ca === 0, ib = d % cb === 0; h += `<span class="${ia && ib ? "ab" : ia ? "a" : ib ? "b" : ""}" title="Hari ke-${d}">${d}</span>`; }
+  $("cal").innerHTML = h;
+  $("cNote").innerHTML = `Hari ke-0 mereka bersama. Bersama lagi pada hari ke-<b>${L}</b> (KPK). ${L} = ${Math.floor(L / 7)} minggu + ${L % 7} hari, jadi hari <b>${DAYS[(s + L) % 7]}</b>.` +
+    (L > 34 ? " (di luar kalender)" : "") + `<span class="en">Day 0 together; next together on day ${L} (the LCM), a ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][(s + L) % 7]}.</span>`;
+}
+chips($("cA"), [2, 3, 4, 5, 6, 7, 8], 3, "a", v => { ca = v; drawCal(); });
+chips($("cB"), [2, 3, 4, 5, 6, 7, 8], 4, "b", v => { cb = v; drawCal(); });
+$("cS").addEventListener("change", drawCal); drawCal();
+
+
+/* ---------- practice ---------- */
+const TYPE = {pg: ["Pilihan ganda", "Multiple choice"], is: ["Isian", "Short answer"], mc: ["PG kompleks: pilih semua yang benar", "Select all that apply"], kt: ["PG kompleks: kategori", "Category table"]};
+const L = "ABCDE"; let state = store.get("fk-ans", {});
+const parse = s => { const t = String(s).replace(/\s|\./g, "").replace(",", "."); return t === "" || isNaN(+t) ? null : +t; };
+const byId = {}; DATA.forEach(q => byId[q.id] = q);
+function body(q) {
+  const n = q.id;
+  if (q.t === "pg") return `<div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="radio" name="q${n}" value="${i}"><span><b>${L[i]}.</b> ${tx(o)}</span></label>`).join("")}</div>`;
+  if (q.t === "mc") return `<div class="opts">${q.o.map((o, i) => `<label class="opt"><input type="checkbox" value="${i}"><span>${tx(o)}</span></label>`).join("")}</div>`;
+  if (q.t === "kt") return `<table class="kt"><thead><tr><th>Pernyataan<span class="en">Statement</span></th><th>${q.c[0]}</th><th>${q.c[1]}</th></tr></thead><tbody>${q.o.map((o, i) =>
+    `<tr><td>${tx(o)}</td><td><label><input type="radio" name="q${n}k${i}" value="1" aria-label="${q.c[0]}"></label></td><td><label><input type="radio" name="q${n}k${i}" value="0" aria-label="${q.c[1]}"></label></td></tr>`).join("")}</tbody></table>`;
+  return `<div class="isr"><input inputmode="numeric" aria-label="Jawaban soal ${n}" placeholder="Jawabanmu">${q.u ? `<span>${Array.isArray(q.u) ? q.u[0] : q.u}</span>` : ""}</div>`;
+}
+function keyText(q) {
+  if (q.t === "pg") return `${L[q.a]}. ${tx(q.o[q.a])}`;
+  if (q.t === "is") return q.a + (q.u ? " " + (Array.isArray(q.u) ? q.u[0] : q.u) : "");
+  if (q.t === "mc") return q.o.filter((o, i) => q.a[i]).map(o => Array.isArray(o) ? o[0] : o).join("; ");
+  return q.a.map((v, i) => `${i + 1}. ${v ? q.c[0] : q.c[1]}`).join(" · ");
+}
+const card = q => `<article class="q" id="soal-${q.id}">
+ <div class="qh"><span class="num">${q.id}</span><span class="tt">${TYPE[q.t][0]}</span><span class="tag">${q.l > 1 ? "Sedang" : "Dasar"}</span></div>
+ <div class="qt">${tx(q.q)}</div>${body(q)}
+ <div class="act"><button class="btn chk" type="button">Periksa</button><span class="fb"></span></div>
+ <details><summary>Lihat pembahasan<span class="en" style="display:inline;margin-left:6px">Show solution</span></summary><div class="sol"><p>Jawaban: <span class="ans">${keyText(q)}</span></p>${q.s.map(l => `<p>${tx(l)}</p>`).join("")}</div></details>
+</article>`;
+document.querySelectorAll(".practice").forEach(box => {
+  const sec = +box.dataset.sec, list = DATA.filter(q => q.sec === sec);
+  box.innerHTML = `<div class="ph"><h3>Latihan soal ${list[0].id}–${list[list.length - 1].id}<span class="en">Practice questions</span></h3><div style="display:flex;gap:10px;align-items:center"><span class="sc" data-sc="${sec}"></span><div class="meter"><i data-mt="${sec}"></i></div></div></div>
+   <div class="qs">${list.map(card).join("")}</div>
+   <div class="more"><button class="btn ghost rs" type="button" data-sec="${sec}">Ulangi latihan ini</button></div>`;
+});
+function read(q, el) {
+  if (q.t === "pg") { const r = el.querySelector("input:checked"); return r ? +r.value : null; }
+  if (q.t === "is") return parse(el.querySelector(".isr input").value);
+  if (q.t === "mc") { const v = [...el.querySelectorAll(".opts input")].map(c => c.checked); return v.some(Boolean) ? v : null; }
+  const v = q.o.map((_, i) => { const r = el.querySelector(`input[name="q${q.id}k${i}"]:checked`); return r ? r.value === "1" : null; });
+  return v.includes(null) ? null : v;
+}
+function mark(q, el, val, quiet) {
+  const fb = el.querySelector(".fb");
+  if (val === null) { if (!quiet) { fb.innerHTML = `Jawab dulu, ya.`; fb.className = "fb"; } return; }
+  el.querySelectorAll(".good,.bad").forEach(x => x.classList.remove("good", "bad"));
+  let ok;
+  if (q.t === "pg") { ok = val === q.a; const o = el.querySelectorAll(".opt"); o[q.a].classList.add("good"); if (!ok) o[val].classList.add("bad"); }
+  else if (q.t === "is") ok = val === q.a;
+  else if (q.t === "mc") { ok = val.every((v, i) => v === q.a[i]); el.querySelectorAll(".opt").forEach((o, i) => { if (q.a[i]) o.classList.add("good"); else if (val[i]) o.classList.add("bad"); }); }
+  else { ok = val.every((v, i) => v === q.a[i]); el.querySelectorAll(".kt tbody tr").forEach((r, i) => r.classList.add(val[i] === q.a[i] ? "good" : "bad")); }
+  fb.innerHTML = ok ? `Benar! ✓<span class="en">Correct!</span>` : `Belum tepat. Lihat pembahasan.<span class="en">Not quite. Check the solution.</span>`;
+  fb.className = "fb " + (ok ? "ok" : "no");
+  el.classList.toggle("right", ok); el.classList.toggle("wrong", !ok);
+  state[q.id] = {v: val, ok}; store.set("fk-ans", state); tally();
+}
+function tally() {
+  for (let s = 1; s <= 5; s++) {
+    const ids = DATA.filter(q => q.sec === s).map(q => q.id), done = ids.filter(i => state[i]), r = done.filter(i => state[i].ok).length;
+    document.querySelector(`[data-sc="${s}"]`).textContent = `Benar ${r} / ${ids.length} · dijawab ${done.length}`;
+    document.querySelector(`[data-mt="${s}"]`).style.width = (r / ids.length * 100) + "%";
+  }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".chk");
+  if (b) { const el = b.closest(".q"), q = byId[+el.id.slice(5)]; mark(q, el, read(q, el)); return; }
+  const rs = e.target.closest(".rs");
+  if (rs) { DATA.filter(q => q.sec === +rs.dataset.sec).forEach(q => { delete state[q.id]; const el = $("soal-" + q.id);
+      el.classList.remove("right", "wrong"); el.querySelectorAll("input").forEach(i => { if (i.type === "radio" || i.type === "checkbox") i.checked = false; else i.value = ""; });
+      el.querySelectorAll(".good,.bad").forEach(x => x.classList.remove("good", "bad")); el.querySelector(".fb").textContent = ""; el.querySelector("details").open = false; });
+    store.set("fk-ans", state); tally(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".isr input")) { const el = e.target.closest(".q"), q = byId[+el.id.slice(5)]; mark(q, el, read(q, el)); } });
+for (const [id, s] of Object.entries(state)) {
+  const q = byId[id], el = $("soal-" + id); if (!q || !el || !s) continue;
+  try {
+    if (q.t === "pg") el.querySelectorAll(".opt input")[s.v].checked = true;
+    else if (q.t === "is") el.querySelector(".isr input").value = s.v;
+    else if (q.t === "mc") el.querySelectorAll(".opts input").forEach((c, i) => c.checked = !!s.v[i]);
+    else s.v.forEach((v, i) => el.querySelector(`input[name="q${q.id}k${i}"][value="${v ? 1 : 0}"]`).checked = true);
+    mark(q, el, s.v, true);
+  } catch (e) { delete state[id]; }
+}
+tally();
+}
+</script>
+</body>
+</html>
